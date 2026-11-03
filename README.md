@@ -45,16 +45,6 @@ Les 15 types :
 Le corpus compte 2164 exemples uniques, de 133 à 154 par relation. Ils ont été générés avec des IA
 génératives, puis relus, dédoublonnés et vérifiés dans JDM.
 
-### Ajouter des exemples depuis des fichiers externes
-
-```bash
-python -X utf8 src/import_corpus.py CHEMIN/vers/fichiers.csv --dry-run
-```
-
-Le script accepte un CSV (colonnes `syntagme` et `relation`) ou du texte `A de B ; r_type`.
-Il normalise les étiquettes (`r_objet>matiere`, `r_processus_agent`, etc.), ignore les doublons
-et signale les conflits d'annotation sans les importer. Sans `--dry-run`, il ajoute les exemples aux fichiers.
-
 ### Validation et découpage
 
 ```bash
