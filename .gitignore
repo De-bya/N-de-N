@@ -1,0 +1,14 @@
+# Cache de l'API JeuxDeMots (≈ 1,2 Go) : se reconstruit avec src/build_features.py
+cache/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Éditeurs / système
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
