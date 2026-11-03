@@ -1,6 +1,6 @@
 # N de N — prédiction de la relation sémantique dans « A de B »
 
-Projet HAI922 (TALN 2). Approche inspirée de GRASP-it (Guenoune & Lafourcade, IC@PFIA 2024),
+Approche inspirée de GRASP-it (Guenoune & Lafourcade, IC@PFIA 2024),
 avec les données JeuxDeMots via https://jdm-api.demo.lirmm.fr/v0.
 
 ## Installation
