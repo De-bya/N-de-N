@@ -22,7 +22,7 @@ Sans lui, la première prédiction d'un terme interroge JDM (moins d'1 s, avec u
 A de B | r_type
 ```
 
-Les lignes commençant par `#` sont des commentaires. Les 15 types :
+Les 15 types :
 
 | Type | Relation JDM | Exemple |
 |---|---|---|
