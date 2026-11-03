@@ -1,0 +1,140 @@
+# r_quantificateur — Quantification : A sert de mesure à B
+brin d'herbe | r_quantificateur
+minute d'attente | r_quantificateur
+morceau de pain | r_quantificateur
+tranche de jambon | r_quantificateur
+verre d'eau | r_quantificateur
+tasse de café | r_quantificateur
+bouteille de vin | r_quantificateur
+litre de lait | r_quantificateur
+kilo de pommes | r_quantificateur
+gramme de sel | r_quantificateur
+pincée de poivre | r_quantificateur
+cuillerée de sucre | r_quantificateur
+goutte de pluie | r_quantificateur
+grain de riz | r_quantificateur
+grain de sable | r_quantificateur
+tas de feuilles | r_quantificateur
+pile de livres | r_quantificateur
+liste de films | r_quantificateur
+troupeau de moutons | r_quantificateur
+essaim d'abeilles | r_quantificateur
+banc de poissons | r_quantificateur
+meute de loups | r_quantificateur
+nuée d'oiseaux | r_quantificateur
+foule de gens | r_quantificateur
+groupe d'étudiants | r_quantificateur
+bande de voyous | r_quantificateur
+poignée de cerises | r_quantificateur
+bouquet de fleurs | r_quantificateur
+gerbe de blé | r_quantificateur
+botte de radis | r_quantificateur
+paquet de cigarettes | r_quantificateur
+boîte de chocolats | r_quantificateur
+sachet de thé | r_quantificateur
+pot de confiture | r_quantificateur
+panier de fruits | r_quantificateur
+assiette de soupe | r_quantificateur
+bol de riz | r_quantificateur
+part de gâteau | r_quantificateur
+quartier d'orange | r_quantificateur
+rondelle de citron | r_quantificateur
+mètre de tissu | r_quantificateur
+rouleau de papier | r_quantificateur
+feuille de papier | r_quantificateur
+pelote de laine | r_quantificateur
+bobine de fil | r_quantificateur
+barre de chocolat | r_quantificateur
+tablette de chocolat | r_quantificateur
+motte de beurre | r_quantificateur
+seau d'eau | r_quantificateur
+flocon de neige | r_quantificateur
+couche de neige | r_quantificateur
+nuage de lait | r_quantificateur
+filet d'huile | r_quantificateur
+heure de marche | r_quantificateur
+jour de congé | r_quantificateur
+semaine de vacances | r_quantificateur
+année de travail | r_quantificateur
+siècle d'histoire | r_quantificateur
+kilomètre de route | r_quantificateur
+hectare de vigne | r_quantificateur
+tonne de charbon | r_quantificateur
+baril de pétrole | r_quantificateur
+douzaine d'œufs | r_quantificateur
+centaine de personnes | r_quantificateur
+millier de soldats | r_quantificateur
+million d'euros | r_quantificateur
+série de questions | r_quantificateur
+suite de nombres | r_quantificateur
+rangée d'arbres | r_quantificateur
+file de voitures | r_quantificateur
+colonne de fumée | r_quantificateur
+nuée de moustiques | r_quantificateur
+collection de timbres | r_quantificateur
+litre d'essence | r_quantificateur
+carafe d'eau | r_quantificateur
+gorgée de vin | r_quantificateur
+bouchée de pain | r_quantificateur
+poignée de sable | r_quantificateur
+louche de soupe | r_quantificateur
+caisse de bouteilles | r_quantificateur
+tranche de pain | r_quantificateur
+morceau de sucre | r_quantificateur
+goutte d'eau | r_quantificateur
+pincée de sel | r_quantificateur
+cuillère de sirop | r_quantificateur
+verre de lait | r_quantificateur
+bol de soupe | r_quantificateur
+assiette de pâtes | r_quantificateur
+louche de bouillon | r_quantificateur
+brassée de fleurs | r_quantificateur
+tas de bois | r_quantificateur
+rame de papier | r_quantificateur
+bloc de glace | r_quantificateur
+plaque de beurre | r_quantificateur
+pain de savon | r_quantificateur
+pot de miel | r_quantificateur
+bocal de confiture | r_quantificateur
+sac de ciment | r_quantificateur
+caisse de pommes | r_quantificateur
+cageot de tomates | r_quantificateur
+filet d'oranges | r_quantificateur
+bouquet de persil | r_quantificateur
+touffe d'herbe | r_quantificateur
+flaque d'huile | r_quantificateur
+doigt de vin | r_quantificateur
+kilo de farine | r_quantificateur
+tonne d'acier | r_quantificateur
+heure de route | r_quantificateur
+minute de silence | r_quantificateur
+journée de travail | r_quantificateur
+mois de loyer | r_quantificateur
+année de service | r_quantificateur
+dizaine d'élèves | r_quantificateur
+centaine de manifestants | r_quantificateur
+millier de spectateurs | r_quantificateur
+paire de chaussettes | r_quantificateur
+bouchée de gâteau | r_quantificateur
+lampée de cidre | r_quantificateur
+gorgée de thé | r_quantificateur
+miette de pain | r_quantificateur
+copeau de bois | r_quantificateur
+brin de paille | r_quantificateur
+mèche de cheveux | r_quantificateur
+boule de glace | r_quantificateur
+gousse d'ail | r_quantificateur
+tête de laitue | r_quantificateur
+épi de maïs | r_quantificateur
+rangée de sièges | r_quantificateur
+salve d'applaudissements | r_quantificateur
+rafale de vent | r_quantificateur
+volée de marches | r_quantificateur
+troupeau de vaches | r_quantificateur
+nuée d'insectes | r_quantificateur
+vol d'oies | r_quantificateur
+foule de curieux | r_quantificateur
+monceau de ferraille | r_quantificateur
+stock de pièces | r_quantificateur
+lot de vêtements | r_quantificateur
+dose de courage | r_quantificateur

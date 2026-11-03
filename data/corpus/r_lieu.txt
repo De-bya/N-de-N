@@ -1,0 +1,155 @@
+# r_lieu — Lieu : A peut avoir pour lieu B (A se trouve dans B)
+tour de Pise | r_lieu
+sahara d'Algérie | r_lieu
+désert d'Algérie | r_lieu
+arènes de Nîmes | r_lieu
+pont d'Avignon | r_lieu
+château de Versailles | r_lieu
+cathédrale de Chartres | r_lieu
+lions d'Afrique | r_lieu
+manchots de l'Antarctique | r_lieu
+chameaux du désert | r_lieu
+poissons de la rivière | r_lieu
+oiseaux de la forêt | r_lieu
+loups des montagnes | r_lieu
+requins de l'océan | r_lieu
+souris des champs | r_lieu
+rat des villes | r_lieu
+fleurs des champs | r_lieu
+arbres du jardin | r_lieu
+voitures du parking | r_lieu
+livres de la bibliothèque | r_lieu
+tableaux du musée | r_lieu
+malades de l'hôpital | r_lieu
+clients du restaurant | r_lieu
+vaches du pré | r_lieu
+moutons de la bergerie | r_lieu
+chevaux de l'écurie | r_lieu
+bouteilles de la cave | r_lieu
+vêtements de l'armoire | r_lieu
+bijoux du coffre-fort | r_lieu
+étoiles du ciel | r_lieu
+vagues de la mer | r_lieu
+coquillages de la plage | r_lieu
+rochers de la côte | r_lieu
+îles de la Méditerranée | r_lieu
+chalets des Alpes | r_lieu
+volcans d'Islande | r_lieu
+glaciers du Groenland | r_lieu
+pyramides d'Égypte | r_lieu
+canaux de Venise | r_lieu
+gondoles de Venise | r_lieu
+rues de Paris | r_lieu
+métro de Londres | r_lieu
+taxis de New York | r_lieu
+fontaines de Rome | r_lieu
+musées de Florence | r_lieu
+plages de Bretagne | r_lieu
+bars du quartier | r_lieu
+commerces du centre-ville | r_lieu
+bancs du parc | r_lieu
+statue de la place | r_lieu
+tables de la terrasse | r_lieu
+poussière du grenier | r_lieu
+araignées de la cave | r_lieu
+mouches de l'étable | r_lieu
+poissons de l'aquarium | r_lieu
+fauves du zoo | r_lieu
+plantes de la serre | r_lieu
+trains de la gare | r_lieu
+avions de l'aéroport | r_lieu
+bateaux du port | r_lieu
+temples du Cambodge | r_lieu
+gratte-ciel de Manhattan | r_lieu
+kangourous d'Australie | r_lieu
+pandas de Chine | r_lieu
+ours des Pyrénées | r_lieu
+grottes de Lascaux | r_lieu
+château de la Loire | r_lieu
+vignes de la colline | r_lieu
+habitants de la ville | r_lieu
+élèves de la cour | r_lieu
+nuages de la vallée | r_lieu
+chutes du Niagara | r_lieu
+plage de Nice | r_lieu
+palais de Tokyo | r_lieu
+marché de la place | r_lieu
+pompes de la station | r_lieu
+lampadaires de la rue | r_lieu
+dauphins de la baie | r_lieu
+crocodiles du Nil | r_lieu
+mosquées d'Istanbul | r_lieu
+plage de Biarritz | r_lieu
+port de Rotterdam | r_lieu
+métro de Moscou | r_lieu
+opéra de Sydney | r_lieu
+zoo de Vincennes | r_lieu
+marché de Rungis | r_lieu
+stade de Marseille | r_lieu
+université de Cambridge | r_lieu
+canal de Suez | r_lieu
+tunnel du Mont-Blanc | r_lieu
+forêt de Brocéliande | r_lieu
+lac d'Annecy | r_lieu
+glacier des Alpes | r_lieu
+volcan d'Auvergne | r_lieu
+falaises d'Étretat | r_lieu
+gorges du Verdon | r_lieu
+dunes du Sahara | r_lieu
+mangrove de Guyane | r_lieu
+savane du Kenya | r_lieu
+jungle de Bornéo | r_lieu
+récifs d'Australie | r_lieu
+fjords de Norvège | r_lieu
+steppes de Mongolie | r_lieu
+marais de Camargue | r_lieu
+vignobles de Bourgogne | r_lieu
+oliveraies de Toscane | r_lieu
+rizières de Bali | r_lieu
+mines du Chili | r_lieu
+quartier de Montmartre | r_lieu
+aéroport d'Orly | r_lieu
+bibliothèque d'Alexandrie | r_lieu
+musée du Caire | r_lieu
+casino de Monaco | r_lieu
+souk de Marrakech | r_lieu
+bazar d'Istanbul | r_lieu
+carnaval de Rio | r_lieu
+festival d'Avignon | r_lieu
+embouteillages de Bangkok | r_lieu
+brouillard de Londres | r_lieu
+canicule de Séville | r_lieu
+mousson de Mumbai | r_lieu
+séisme de Kobe | r_lieu
+incendies de Californie | r_lieu
+hiver de Sibérie | r_lieu
+nuits de Saint-Pétersbourg | r_lieu
+rues de Naples | r_lieu
+toits de Paris | r_lieu
+temple de Kyoto | r_lieu
+pyramides de Gizeh | r_lieu
+muraille de Chine | r_lieu
+colisée de Rome | r_lieu
+palais de Versailles | r_lieu
+jardins de Villandry | r_lieu
+phare de Cordouan | r_lieu
+abbaye du Mont-Saint-Michel | r_lieu
+château de Chambord | r_lieu
+ruelles de Lisbonne | r_lieu
+collines du Rwanda | r_lieu
+désert du Nevada | r_lieu
+plaines du Midwest | r_lieu
+bayous de Louisiane | r_lieu
+geysers d'Islande | r_lieu
+aurores de Laponie | r_lieu
+banquise de l'Arctique | r_lieu
+cascades d'Iguazu | r_lieu
+thermes de Bath | r_lieu
+canaux d'Amsterdam | r_lieu
+tramway de Bordeaux | r_lieu
+gratte-ciels de Shanghai | r_lieu
+bidonvilles de Nairobi | r_lieu
+favelas de Rio | r_lieu
+marchés de Hanoï | r_lieu
+pagodes de Bagan | r_lieu
+mosquées d'Ispahan | r_lieu

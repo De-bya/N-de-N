@@ -1,0 +1,813 @@
+phrase	A	det	B	relation
+décombres du séisme	décombres	le	séisme	r_has_causatif
+tremblements de peur	tremblements		peur	r_has_causatif
+odeurs de la cuisson	odeurs	la	cuisson	r_has_causatif
+effets du médicament	effets	le	médicament	r_has_causatif
+fissures du gel	fissures	le	gel	r_has_causatif
+émeutes de la faim	émeutes	la	faim	r_has_causatif
+insomnie du stress	insomnie	le	stress	r_has_causatif
+frissons de froid	frissons		froid	r_has_causatif
+souffle de l'explosion	souffle	l'	explosion	r_has_causatif
+déception de l'échec	déception	l'	échec	r_has_causatif
+retombées du scandale	retombées	le	scandale	r_has_causatif
+fumée de l'incendie	fumée	l'	incendie	r_has_causatif
+gerçures de l'hiver	gerçures	l'	hiver	r_has_causatif
+dégradation de la pollution	dégradation	la	pollution	r_has_causatif
+traces de pneus	traces		pneus	r_has_causatif
+coupures de l'orage	coupures	l'	orage	r_has_causatif
+vibrations du métro	vibrations	le	métro	r_has_causatif
+hématome du choc	hématome	le	choc	r_has_causatif
+migraine du bruit	migraine	le	bruit	r_has_causatif
+douleur de l'opération	douleur	l'	opération	r_has_causatif
+traces de pas	traces		pas	r_has_causatif
+allergie du pollen	allergie	le	pollen	r_has_causatif
+incendies de la sécheresse	incendies	la	sécheresse	r_has_causatif
+pertes de la bataille	pertes	la	bataille	r_has_causatif
+courbatures de l'entraînement	courbatures	l'	entraînement	r_has_causatif
+surdité du bruit	surdité	le	bruit	r_has_causatif
+tristesse de la séparation	tristesse	la	séparation	r_has_causatif
+ravages de la sécheresse	ravages	la	sécheresse	r_has_causatif
+suie de la combustion	suie	la	combustion	r_has_causatif
+bénéfices de la vente	bénéfices	la	vente	r_has_causatif
+symptômes de la grippe	symptômes	la	grippe	r_has_causatif
+retombées de l'explosion	retombées	l'	explosion	r_has_causatif
+exode du conflit	exode	le	conflit	r_has_causatif
+toux de la fumée	toux	la	fumée	r_has_causatif
+joie de la victoire	joie	la	victoire	r_has_causatif
+brûlures du soleil	brûlures	le	soleil	r_has_causatif
+frissons de la fièvre	frissons	la	fièvre	r_has_causatif
+flaques de l'averse	flaques	l'	averse	r_has_causatif
+honte de la défaite	honte	la	défaite	r_has_causatif
+fractures de la chute	fractures	la	chute	r_has_causatif
+rougeur de la honte	rougeur	la	honte	r_has_causatif
+séquelles de la maladie	séquelles	la	maladie	r_has_causatif
+dettes de jeu	dettes		jeu	r_has_causatif
+sanctions de la fraude	sanctions	la	fraude	r_has_causatif
+avaries de la tempête	avaries	la	tempête	r_has_causatif
+traumatisme de l'agression	traumatisme	l'	agression	r_has_causatif
+cicatrice de la blessure	cicatrice	la	blessure	r_has_causatif
+séquelles de l'accident	séquelles	l'	accident	r_has_causatif
+amertume de la défaite	amertume	la	défaite	r_has_causatif
+traumatisme de l'attentat	traumatisme	l'	attentat	r_has_causatif
+ampoules de la marche	ampoules	la	marche	r_has_causatif
+engelures du froid	engelures	le	froid	r_has_causatif
+détritus du festival	détritus	le	festival	r_has_causatif
+naufragés de la tempête	naufragés	la	tempête	r_has_causatif
+blancheur de la neige	blancheur	la	neige	r_has_property-1
+loyauté du chien	loyauté	le	chien	r_has_property-1
+transparence de l'eau	transparence	l'	eau	r_has_property-1
+clarté du ciel	clarté	le	ciel	r_has_property-1
+sécheresse du sol	sécheresse	le	sol	r_has_property-1
+transparence de la vitre	transparence	la	vitre	r_has_property-1
+solidité du pont	solidité	le	pont	r_has_property-1
+volume de la bouteille	volume	la	bouteille	r_has_property-1
+indulgence du professeur	indulgence	le	professeur	r_has_property-1
+courage du pompier	courage	le	pompier	r_has_property-1
+honnêteté du juge	honnêteté	le	juge	r_has_property-1
+richesse du vocabulaire	richesse	le	vocabulaire	r_has_property-1
+clarté du discours	clarté	le	discours	r_has_property-1
+humidité de la cave	humidité	la	cave	r_has_property-1
+immensité du désert	immensité	le	désert	r_has_property-1
+majesté du cerf	majesté	le	cerf	r_has_property-1
+simplicité de la recette	simplicité	la	recette	r_has_property-1
+complexité du problème	complexité	le	problème	r_has_property-1
+acidité du citron	acidité	le	citron	r_has_property-1
+ferveur des supporters	ferveur	les	supporters	r_has_property-1
+patience du pêcheur	patience	le	pêcheur	r_has_property-1
+cruauté du tyran	cruauté	le	tyran	r_has_property-1
+profondeur du puits	profondeur	le	puits	r_has_property-1
+viscosité de l'huile	viscosité	l'	huile	r_has_property-1
+épaisseur du mur	épaisseur	le	mur	r_has_property-1
+hauteur de la tour	hauteur	la	tour	r_has_property-1
+aridité du climat	aridité	le	climat	r_has_property-1
+rapidité du guépard	rapidité	le	guépard	r_has_property-1
+rugosité de l'écorce	rugosité	l'	écorce	r_has_property-1
+timidité de l'élève	timidité	l'	élève	r_has_property-1
+chaleur du désert	chaleur	le	désert	r_has_property-1
+dureté du diamant	dureté	le	diamant	r_has_property-1
+fraîcheur du poisson	fraîcheur	le	poisson	r_has_property-1
+férocité du loup	férocité	le	loup	r_has_property-1
+fiabilité de la machine	fiabilité	la	machine	r_has_property-1
+précision de l'horloge	précision	l'	horloge	r_has_property-1
+poids du sac	poids	le	sac	r_has_property-1
+pauvreté du village	pauvreté	le	village	r_has_property-1
+opacité du brouillard	opacité	le	brouillard	r_has_property-1
+agilité du singe	agilité	le	singe	r_has_property-1
+étroitesse de la ruelle	étroitesse	la	ruelle	r_has_property-1
+froideur de l'accueil	froideur	l'	accueil	r_has_property-1
+fragilité du cristal	fragilité	le	cristal	r_has_property-1
+couleur du ciel	couleur	le	ciel	r_has_property-1
+prix de la voiture	prix	la	voiture	r_has_property-1
+saleté de la rue	saleté	la	rue	r_has_property-1
+odeur de la rose	odeur	la	rose	r_has_property-1
+arrogance du champion	arrogance	le	champion	r_has_property-1
+bonté d'un inconnu	bonté	un	inconnu	r_has_property-1
+densité du plomb	densité	le	plomb	r_has_property-1
+gentillesse de l'infirmière	gentillesse	l'	infirmière	r_has_property-1
+ténacité du chercheur	ténacité	le	chercheur	r_has_property-1
+voracité de la larve	voracité	la	larve	r_has_property-1
+impatience du client	impatience	le	client	r_has_property-1
+veste de cuir	veste		cuir	r_objet>matière
+escalier de bois	escalier		bois	r_objet>matière
+palais de glace	palais		glace	r_objet>matière
+chapeau de paille	chapeau		paille	r_objet>matière
+matelas de mousse	matelas		mousse	r_objet>matière
+câble de cuivre	câble		cuivre	r_objet>matière
+cabane de rondins	cabane		rondins	r_objet>matière
+bol de faïence	bol		faïence	r_objet>matière
+vase d'argile	vase		argile	r_objet>matière
+couteau d'acier	couteau		acier	r_objet>matière
+brosse de crin	brosse		crin	r_objet>matière
+couronne d'or	couronne		or	r_objet>matière
+tablier de vinyle	tablier		vinyle	r_objet>matière
+corde de chanvre	corde		chanvre	r_objet>matière
+collier de nacre	collier		nacre	r_objet>matière
+plancher de chêne	plancher		chêne	r_objet>matière
+assiette de faïence	assiette		faïence	r_objet>matière
+château de sable	château		sable	r_objet>matière
+charpente de sapin	charpente		sapin	r_objet>matière
+salade de fruits	salade		fruits	r_objet>matière
+foulard de soie	foulard		soie	r_objet>matière
+pont de béton	pont		béton	r_objet>matière
+toit d'ardoise	toit		ardoise	r_objet>matière
+filet de nylon	filet		nylon	r_objet>matière
+flûte de bambou	flûte		bambou	r_objet>matière
+statue de cire	statue		cire	r_objet>matière
+bague d'argent	bague		argent	r_objet>matière
+buste de plâtre	buste		plâtre	r_objet>matière
+poutre d'acier	poutre		acier	r_objet>matière
+poêle de fonte	poêle		fonte	r_objet>matière
+toit de chaume	toit		chaume	r_objet>matière
+lampe d'albâtre	lampe		albâtre	r_objet>matière
+évier d'inox	évier		inox	r_objet>matière
+pull de laine	pull		laine	r_objet>matière
+assiette de porcelaine	assiette		porcelaine	r_objet>matière
+poupée de chiffon	poupée		chiffon	r_objet>matière
+tuyau de plomb	tuyau		plomb	r_objet>matière
+chemise de coton	chemise		coton	r_objet>matière
+omelette de champignons	omelette		champignons	r_objet>matière
+flacon de cristal	flacon		cristal	r_objet>matière
+bracelet d'argent	bracelet		argent	r_objet>matière
+bonhomme de neige	bonhomme		neige	r_objet>matière
+galette de sarrasin	galette		sarrasin	r_objet>matière
+boule de cristal	boule		cristal	r_objet>matière
+bougie de cire	bougie		cire	r_objet>matière
+purée de carottes	purée		carottes	r_objet>matière
+tuyau de cuivre	tuyau		cuivre	r_objet>matière
+statuette de bronze	statuette		bronze	r_objet>matière
+écharpe de cachemire	écharpe		cachemire	r_objet>matière
+statue de marbre	statue		marbre	r_objet>matière
+lanterne de papier	lanterne		papier	r_objet>matière
+jus d'orange	jus		orange	r_objet>matière
+barrière de bambou	barrière		bambou	r_objet>matière
+fil d'acier	fil		acier	r_objet>matière
+fromage de Normandie	fromage		Normandie	r_lieu>origine
+huile de Provence	huile		Provence	r_lieu>origine
+huîtres de Cancale	huîtres		Cancale	r_lieu>origine
+nougat de Montélimar	nougat		Montélimar	r_lieu>origine
+montres de Suisse	montres		Suisse	r_lieu>origine
+rhum de la Martinique	rhum	la	Martinique	r_lieu>origine
+cristal de Bohême	cristal		Bohême	r_lieu>origine
+vin de France	vin		France	r_lieu>origine
+oranges du Maroc	oranges	le	Maroc	r_lieu>origine
+agneau de Nouvelle-Zélande	agneau		Nouvelle-Zélande	r_lieu>origine
+cacao du Ghana	cacao	le	Ghana	r_lieu>origine
+jambon de Parme	jambon		Parme	r_lieu>origine
+riz de Camargue	riz		Camargue	r_lieu>origine
+cuir d'Italie	cuir		Italie	r_lieu>origine
+vodka de Russie	vodka		Russie	r_lieu>origine
+bananes des Antilles	bananes	les	Antilles	r_lieu>origine
+ambre de la Baltique	ambre	la	Baltique	r_lieu>origine
+lettre de Rome	lettre		Rome	r_lieu>origine
+bœuf de Kobe	bœuf		Kobe	r_lieu>origine
+cacao de Côte d'Ivoire	cacao		Côte d'Ivoire	r_lieu>origine
+cigares de La Havane	cigares		La Havane	r_lieu>origine
+olives de Kalamata	olives		Kalamata	r_lieu>origine
+kiwis de Nouvelle-Zélande	kiwis		Nouvelle-Zélande	r_lieu>origine
+maté d'Argentine	maté		Argentine	r_lieu>origine
+berger d'Anatolie	berger		Anatolie	r_lieu>origine
+tulipes de Hollande	tulipes		Hollande	r_lieu>origine
+fourrure de Sibérie	fourrure		Sibérie	r_lieu>origine
+tequila de Jalisco	tequila		Jalisco	r_lieu>origine
+tapis de Turquie	tapis		Turquie	r_lieu>origine
+moutarde de Dijon	moutarde		Dijon	r_lieu>origine
+artisans du Maroc	artisans	le	Maroc	r_lieu>origine
+diamants d'Afrique du Sud	diamants		Afrique du Sud	r_lieu>origine
+soie de Chine	soie		Chine	r_lieu>origine
+lavande de Provence	lavande		Provence	r_lieu>origine
+vodka de Pologne	vodka		Pologne	r_lieu>origine
+marins de Bretagne	marins		Bretagne	r_lieu>origine
+crevettes d'Équateur	crevettes		Équateur	r_lieu>origine
+beurre de Bretagne	beurre		Bretagne	r_lieu>origine
+thé de Darjeeling	thé		Darjeeling	r_lieu>origine
+faïence de Quimper	faïence		Quimper	r_lieu>origine
+bière de Belgique	bière		Belgique	r_lieu>origine
+pâtes d'Italie	pâtes		Italie	r_lieu>origine
+épices d'Orient	épices		Orient	r_lieu>origine
+café d'Éthiopie	café		Éthiopie	r_lieu>origine
+olives de Grèce	olives		Grèce	r_lieu>origine
+étudiants de Chine	étudiants		Chine	r_lieu>origine
+melons de Cavaillon	melons		Cavaillon	r_lieu>origine
+épices de Zanzibar	épices		Zanzibar	r_lieu>origine
+gaz de Russie	gaz		Russie	r_lieu>origine
+piment d'Espelette	piment		Espelette	r_lieu>origine
+mangues d'Inde	mangues		Inde	r_lieu>origine
+film d'action	film		action	r_topic
+rayon de jardinage	rayon		jardinage	r_topic
+livre d'histoire	livre		histoire	r_topic
+magasin de bricolage	magasin		bricolage	r_topic
+centre de formation	centre		formation	r_topic
+ministère de l'Éducation	ministère	l'	Éducation	r_topic
+salon de l'automobile	salon	l'	automobile	r_topic
+marchand de glaces	marchand		glaces	r_topic
+brochure de prévention	brochure		prévention	r_topic
+nuit d'hiver	nuit		hiver	r_topic
+magazine de sport	magazine		sport	r_topic
+souvenir de vacances	souvenir		vacances	r_topic
+club de lecture	club		lecture	r_topic
+musée d'art	musée		art	r_topic
+revue d'histoire	revue		histoire	r_topic
+foire du livre	foire	le	livre	r_topic
+série d'espionnage	série		espionnage	r_topic
+journée de printemps	journée		printemps	r_topic
+atelier de poterie	atelier		poterie	r_topic
+ministère de la santé	ministère	la	santé	r_topic
+cours du soir	cours	le	soir	r_topic
+émission de variétés	émission		variétés	r_topic
+championnat de natation	championnat		natation	r_topic
+partie de chasse	partie		chasse	r_topic
+guide de voyage	guide		voyage	r_topic
+festival de jazz	festival		jazz	r_topic
+boutique de souvenirs	boutique		souvenirs	r_topic
+examen d'anglais	examen		anglais	r_topic
+vacances d'été	vacances		été	r_topic
+boutique de vêtements	boutique		vêtements	r_topic
+concours de chant	concours		chant	r_topic
+conférence de bioéthique	conférence		bioéthique	r_topic
+concert de rock	concert		rock	r_topic
+faculté de médecine	faculté		médecine	r_topic
+poème d'amour	poème		amour	r_topic
+débat de société	débat		société	r_topic
+émission de cuisine	émission		cuisine	r_topic
+manuel de physique	manuel		physique	r_topic
+marché de Noël	marché		Noël	r_topic
+photo de famille	photo		famille	r_topic
+chaîne d'information	chaîne		information	r_topic
+débat de politique	débat		politique	r_topic
+exposition d'archéologie	exposition		archéologie	r_topic
+match de football	match		football	r_topic
+rayon de bricolage	rayon		bricolage	r_topic
+film de guerre	film		guerre	r_topic
+école de commerce	école		commerce	r_topic
+séance de méditation	séance		méditation	r_topic
+agence de publicité	agence		publicité	r_topic
+mémoire d'informatique	mémoire		informatique	r_topic
+salon de coiffure	salon		coiffure	r_topic
+permis de chasse	permis		chasse	r_topic
+dessin d'un arbre	dessin	un	arbre	r_depict
+bas-relief d'une procession	bas-relief	une	procession	r_depict
+tapisserie d'une chasse	tapisserie	une	chasse	r_depict
+photo de la Lune	photo	la	Lune	r_depict
+photo d'une manifestation	photo	une	manifestation	r_depict
+fresque d'une chasse	fresque	une	chasse	r_depict
+aquarelle d'un jardin	aquarelle	un	jardin	r_depict
+figurine d'un soldat	figurine	un	soldat	r_depict
+totem d'un aigle	totem	un	aigle	r_depict
+sculpture d'un taureau	sculpture	un	taureau	r_depict
+carte d'un archipel	carte	un	archipel	r_depict
+statue d'un lion	statue	un	lion	r_depict
+échographie d'un fœtus	échographie	un	fœtus	r_depict
+dessin d'une maison	dessin	une	maison	r_depict
+mosaïque d'un dauphin	mosaïque	un	dauphin	r_depict
+radiographie d'un poumon	radiographie	un	poumon	r_depict
+vidéo d'un but	vidéo	un	but	r_depict
+reproduction de la Joconde	reproduction	la	Joconde	r_depict
+plan de la ville	plan	la	ville	r_depict
+croquis d'une robe	croquis	une	robe	r_depict
+icône de la Vierge	icône	la	Vierge	r_depict
+photo des mariés	photo	les	mariés	r_depict
+esquisse d'une robe	esquisse	une	robe	r_depict
+panorama de la ville	panorama	la	ville	r_depict
+gravure de l'éruption	gravure	l'	éruption	r_depict
+portrait d'un roi	portrait	un	roi	r_depict
+reconstitution d'un dinosaure	reconstitution	un	dinosaure	r_depict
+esquisse d'un visage	esquisse	un	visage	r_depict
+représentation du Christ	représentation	le	Christ	r_depict
+portrait d'une reine	portrait	une	reine	r_depict
+vidéo d'un accident	vidéo	un	accident	r_depict
+carte du monde	carte	le	monde	r_depict
+statue d'un soldat	statue	un	soldat	r_depict
+statue d'un cheval	statue	un	cheval	r_depict
+diagramme d'un circuit	diagramme	un	circuit	r_depict
+échographie du bébé	échographie	le	bébé	r_depict
+effigie d'un pharaon	effigie	un	pharaon	r_depict
+modèle d'une molécule	modèle	une	molécule	r_depict
+peinture d'une cathédrale	peinture	une	cathédrale	r_depict
+image d'un dragon	image	un	dragon	r_depict
+dessin d'un dinosaure	dessin	un	dinosaure	r_depict
+plan du métro	plan	le	métro	r_depict
+portrait d'une femme	portrait	une	femme	r_depict
+caricature d'un député	caricature	un	député	r_depict
+enregistrement d'un concert	enregistrement	un	concert	r_depict
+IRM d'un cerveau	IRM	un	cerveau	r_depict
+miniature d'un chevalier	miniature	un	chevalier	r_depict
+scanner du cerveau	scanner	le	cerveau	r_depict
+plan d'un quartier	plan	un	quartier	r_depict
+portrait d'un vieillard	portrait	un	vieillard	r_depict
+vidéo d'un chat	vidéo	un	chat	r_depict
+tableau d'une tempête	tableau	une	tempête	r_depict
+carte de l'Europe	carte	l'	Europe	r_depict
+toile d'un port	toile	un	port	r_depict
+pastel d'une danseuse	pastel	une	danseuse	r_depict
+photo d'un coucher de soleil	photo	un	coucher de soleil	r_depict
+logo d'une pomme	logo	une	pomme	r_depict
+capot de la voiture	capot	la	voiture	r_holo
+queue du chat	queue	le	chat	r_holo
+pépin de la pomme	pépin	la	pomme	r_holo
+portière du camion	portière	le	camion	r_holo
+dossier de la chaise	dossier	la	chaise	r_holo
+selle de la moto	selle	la	moto	r_holo
+noyau de la cerise	noyau	la	cerise	r_holo
+roue de la voiture	roue	la	voiture	r_holo
+dôme de la basilique	dôme	la	basilique	r_holo
+tige de la fleur	tige	la	fleur	r_holo
+poignée de la porte	poignée	la	porte	r_holo
+plume du paon	plume	le	paon	r_holo
+cheminée de l'usine	cheminée	l'	usine	r_holo
+rambarde du balcon	rambarde	le	balcon	r_holo
+roue du chariot	roue	le	chariot	r_holo
+queue du castor	queue	le	castor	r_holo
+pétale de la rose	pétale	la	rose	r_holo
+hélice du navire	hélice	le	navire	r_holo
+voile de la goélette	voile	la	goélette	r_holo
+carapace de la tortue	carapace	la	tortue	r_holo
+aile de l'oiseau	aile	l'	oiseau	r_holo
+mandibule de la fourmi	mandibule	la	fourmi	r_holo
+lame du couteau	lame	le	couteau	r_holo
+volant de la voiture	volant	la	voiture	r_holo
+racine du chêne	racine	le	chêne	r_holo
+pneu du vélo	pneu	le	vélo	r_holo
+pilier du pont	pilier	le	pont	r_holo
+écorce du bouleau	écorce	le	bouleau	r_holo
+toit de la maison	toit	la	maison	r_holo
+scène du film	scène	le	film	r_holo
+écaille du poisson	écaille	le	poisson	r_holo
+moteur du camion	moteur	le	camion	r_holo
+branche de l'arbre	branche	l'	arbre	r_holo
+préface du recueil	préface	le	recueil	r_holo
+défense de l'éléphant	défense	l'	éléphant	r_holo
+crinière du lion	crinière	le	lion	r_holo
+trompe de l'éléphant	trompe	l'	éléphant	r_holo
+mât du voilier	mât	le	voilier	r_holo
+nef de la cathédrale	nef	la	cathédrale	r_holo
+strophe du poème	strophe	le	poème	r_holo
+sommet de la montagne	sommet	la	montagne	r_holo
+patte de l'araignée	patte	l'	araignée	r_holo
+manche de la hache	manche	la	hache	r_holo
+volet de la fenêtre	volet	la	fenêtre	r_holo
+phare du scooter	phare	le	scooter	r_holo
+gouvernail du navire	gouvernail	le	navire	r_holo
+flanc de la colline	flanc	la	colline	r_holo
+guidon du vélo	guidon	le	vélo	r_holo
+serrure du coffre	serrure	le	coffre	r_holo
+aile de l'avion	aile	l'	avion	r_holo
+tables de la terrasse	tables	la	terrasse	r_lieu
+élèves de la cour	élèves	la	cour	r_lieu
+savane du Kenya	savane	le	Kenya	r_lieu
+sahara d'Algérie	sahara		Algérie	r_lieu
+trains de la gare	trains	la	gare	r_lieu
+avions de l'aéroport	avions	l'	aéroport	r_lieu
+oliveraies de Toscane	oliveraies		Toscane	r_lieu
+arbres du jardin	arbres	le	jardin	r_lieu
+manchots de l'Antarctique	manchots	l'	Antarctique	r_lieu
+festival d'Avignon	festival		Avignon	r_lieu
+marché de la place	marché	la	place	r_lieu
+oiseaux de la forêt	oiseaux	la	forêt	r_lieu
+vignes de la colline	vignes	la	colline	r_lieu
+pont d'Avignon	pont		Avignon	r_lieu
+crocodiles du Nil	crocodiles	le	Nil	r_lieu
+cathédrale de Chartres	cathédrale		Chartres	r_lieu
+îles de la Méditerranée	îles	la	Méditerranée	r_lieu
+lions d'Afrique	lions		Afrique	r_lieu
+embouteillages de Bangkok	embouteillages		Bangkok	r_lieu
+aurores de Laponie	aurores		Laponie	r_lieu
+métro de Londres	métro		Londres	r_lieu
+clients du restaurant	clients	le	restaurant	r_lieu
+dunes du Sahara	dunes	le	Sahara	r_lieu
+gondoles de Venise	gondoles		Venise	r_lieu
+vagues de la mer	vagues	la	mer	r_lieu
+étoiles du ciel	étoiles	le	ciel	r_lieu
+tramway de Bordeaux	tramway		Bordeaux	r_lieu
+bibliothèque d'Alexandrie	bibliothèque		Alexandrie	r_lieu
+fauves du zoo	fauves	le	zoo	r_lieu
+chameaux du désert	chameaux	le	désert	r_lieu
+bancs du parc	bancs	le	parc	r_lieu
+plaines du Midwest	plaines	le	Midwest	r_lieu
+mines du Chili	mines	le	Chili	r_lieu
+bazar d'Istanbul	bazar		Istanbul	r_lieu
+métro de Moscou	métro		Moscou	r_lieu
+chutes du Niagara	chutes	le	Niagara	r_lieu
+marais de Camargue	marais		Camargue	r_lieu
+pompes de la station	pompes	la	station	r_lieu
+collines du Rwanda	collines	le	Rwanda	r_lieu
+gratte-ciel de Manhattan	gratte-ciel		Manhattan	r_lieu
+steppes de Mongolie	steppes		Mongolie	r_lieu
+pagodes de Bagan	pagodes		Bagan	r_lieu
+vêtements de l'armoire	vêtements	l'	armoire	r_lieu
+mouches de l'étable	mouches	l'	étable	r_lieu
+tableaux du musée	tableaux	le	musée	r_lieu
+requins de l'océan	requins	l'	océan	r_lieu
+désert du Nevada	désert	le	Nevada	r_lieu
+fjords de Norvège	fjords		Norvège	r_lieu
+marché de Rungis	marché		Rungis	r_lieu
+nuits de Saint-Pétersbourg	nuits		Saint-Pétersbourg	r_lieu
+port de Rotterdam	port		Rotterdam	r_lieu
+lampadaires de la rue	lampadaires	la	rue	r_lieu
+ruelles de Lisbonne	ruelles		Lisbonne	r_lieu
+moutons de la bergerie	moutons	la	bergerie	r_lieu
+ours des Pyrénées	ours	les	Pyrénées	r_lieu
+temple de Kyoto	temple		Kyoto	r_lieu
+rochers de la côte	rochers	la	côte	r_lieu
+canicule de Séville	canicule		Séville	r_lieu
+plaidoirie de l'avocat	plaidoirie	l'	avocat	r_processus>agent
+vol de l'aigle	vol	l'	aigle	r_processus>agent
+prière des fidèles	prière	les	fidèles	r_processus>agent
+conférence du chercheur	conférence	le	chercheur	r_processus>agent
+explication du professeur	explication	le	professeur	r_processus>agent
+promesse du candidat	promesse	le	candidat	r_processus>agent
+inauguration du maire	inauguration	le	maire	r_processus>agent
+intervention du policier	intervention	le	policier	r_processus>agent
+construction des maçons	construction	les	maçons	r_processus>agent
+nidification des oiseaux	nidification	les	oiseaux	r_processus>agent
+pleurs du bébé	pleurs	le	bébé	r_processus>agent
+reportage du correspondant	reportage	le	correspondant	r_processus>agent
+récolte des vendangeurs	récolte	les	vendangeurs	r_processus>agent
+semis de l'agriculteur	semis	l'	agriculteur	r_processus>agent
+jugement du tribunal	jugement	le	tribunal	r_processus>agent
+livraison du coursier	livraison	le	coursier	r_processus>agent
+numéro du clown	numéro	le	clown	r_processus>agent
+candidature de l'étudiant	candidature	l'	étudiant	r_processus>agent
+vote des citoyens	vote	les	citoyens	r_processus>agent
+cours du professeur	cours	le	professeur	r_processus>agent
+critique du journaliste	critique	le	journaliste	r_processus>agent
+passage du facteur	passage	le	facteur	r_processus>agent
+plongée du dauphin	plongée	le	dauphin	r_processus>agent
+aveu du suspect	aveu	le	suspect	r_processus>agent
+vol du bourdon	vol	le	bourdon	r_processus>agent
+applaudissements du public	applaudissements	le	public	r_processus>agent
+piqûre de la guêpe	piqûre	la	guêpe	r_processus>agent
+migration des oiseaux	migration	les	oiseaux	r_processus>agent
+manifestation des étudiants	manifestation	les	étudiants	r_processus>agent
+croissance des plantes	croissance	les	plantes	r_processus>agent
+prière du fidèle	prière	le	fidèle	r_processus>agent
+signature du notaire	signature	le	notaire	r_processus>agent
+réveil du dormeur	réveil	le	dormeur	r_processus>agent
+réponse de l'élève	réponse	l'	élève	r_processus>agent
+prêche de l'imam	prêche	l'	imam	r_processus>agent
+envol de la cigogne	envol	la	cigogne	r_processus>agent
+course de la gazelle	course	la	gazelle	r_processus>agent
+chute du skieur	chute	le	skieur	r_processus>agent
+intervention du chirurgien	intervention	le	chirurgien	r_processus>agent
+arrivée du train	arrivée	le	train	r_processus>agent
+départ du coureur	départ	le	coureur	r_processus>agent
+attaque du requin	attaque	le	requin	r_processus>agent
+sermon du curé	sermon	le	curé	r_processus>agent
+chant des oiseaux	chant	les	oiseaux	r_processus>agent
+décision du juge	décision	le	juge	r_processus>agent
+baignade des enfants	baignade	les	enfants	r_processus>agent
+décollage de la fusée	décollage	la	fusée	r_processus>agent
+intervention des pompiers	intervention	les	pompiers	r_processus>agent
+procession des pèlerins	procession	les	pèlerins	r_processus>agent
+traite du fermier	traite	le	fermier	r_processus>agent
+bourdonnement de l'abeille	bourdonnement	l'	abeille	r_processus>agent
+migration des hirondelles	migration	les	hirondelles	r_processus>agent
+plaidoyer du militant	plaidoyer	le	militant	r_processus>agent
+sermon du prêtre	sermon	le	prêtre	r_processus>agent
+grève des cheminots	grève	les	cheminots	r_processus>agent
+découpe de la viande	découpe	la	viande	r_processus>patient
+installation du chauffage	installation	le	chauffage	r_processus>patient
+déchargement de la cargaison	déchargement	la	cargaison	r_processus>patient
+taille de la haie	taille	la	haie	r_processus>patient
+dressage du chien	dressage	le	chien	r_processus>patient
+travail du bois	travail	le	bois	r_processus>patient
+vol du tableau	vol	le	tableau	r_processus>patient
+arrosage des plantes	arrosage	les	plantes	r_processus>patient
+traduction du texte	traduction	le	texte	r_processus>patient
+amarrage du bateau	amarrage	le	bateau	r_processus>patient
+rénovation de l'église	rénovation	l'	église	r_processus>patient
+épluchage des légumes	épluchage	les	légumes	r_processus>patient
+évacuation du stade	évacuation	le	stade	r_processus>patient
+protection des forêts	protection	les	forêts	r_processus>patient
+dressage du chiot	dressage	le	chiot	r_processus>patient
+dégustation du vin	dégustation	le	vin	r_processus>patient
+broyage des olives	broyage	les	olives	r_processus>patient
+publication de l'article	publication	l'	article	r_processus>patient
+surveillance des frontières	surveillance	les	frontières	r_processus>patient
+écaillage du poisson	écaillage	le	poisson	r_processus>patient
+fermeture du magasin	fermeture	le	magasin	r_processus>patient
+ponçage de la planche	ponçage	la	planche	r_processus>patient
+location de l'appartement	location	l'	appartement	r_processus>patient
+forage du puits	forage	le	puits	r_processus>patient
+démolition de l'immeuble	démolition	l'	immeuble	r_processus>patient
+condamnation de l'accusé	condamnation	l'	accusé	r_processus>patient
+construction du barrage	construction	le	barrage	r_processus>patient
+traduction du roman	traduction	le	roman	r_processus>patient
+réparation du toit	réparation	le	toit	r_processus>patient
+réparation du moteur	réparation	le	moteur	r_processus>patient
+embouteillage du vin	embouteillage	le	vin	r_processus>patient
+torréfaction du café	torréfaction	le	café	r_processus>patient
+diffusion du film	diffusion	le	film	r_processus>patient
+report de la réunion	report	la	réunion	r_processus>patient
+cuisson du gâteau	cuisson	le	gâteau	r_processus>patient
+conquête de la Lune	conquête	la	Lune	r_processus>patient
+creusement du tunnel	creusement	le	tunnel	r_processus>patient
+étiquetage des bouteilles	étiquetage	les	bouteilles	r_processus>patient
+remplissage du réservoir	remplissage	le	réservoir	r_processus>patient
+fabrication des jouets	fabrication	les	jouets	r_processus>patient
+cuisson du riz	cuisson	le	riz	r_processus>patient
+signature du contrat	signature	le	contrat	r_processus>patient
+repassage du linge	repassage	le	linge	r_processus>patient
+adoption du chiot	adoption	le	chiot	r_processus>patient
+numérisation des archives	numérisation	les	archives	r_processus>patient
+réservation de l'hôtel	réservation	l'	hôtel	r_processus>patient
+rénovation de la façade	rénovation	la	façade	r_processus>patient
+compression des fichiers	compression	les	fichiers	r_processus>patient
+distillation de l'alcool	distillation	l'	alcool	r_processus>patient
+remorquage de l'épave	remorquage	l'	épave	r_processus>patient
+congélation des légumes	congélation	les	légumes	r_processus>patient
+inondation des caves	inondation	les	caves	r_processus>patient
+fonte du beurre	fonte	le	beurre	r_processus>patient
+abattage du bétail	abattage	le	bétail	r_processus>patient
+installation du logiciel	installation	le	logiciel	r_processus>patient
+pédale de frein	pédale		frein	r_processus>instr-1
+tenue de travail	tenue		travail	r_processus>instr-1
+broyeur de déchets	broyeur		déchets	r_processus>instr-1
+salle d'opération	salle		opération	r_processus>instr-1
+grille de ventilation	grille		ventilation	r_processus>instr-1
+alarme d'intrusion	alarme		intrusion	r_processus>instr-1
+entonnoir de remplissage	entonnoir		remplissage	r_processus>instr-1
+filet de pêche	filet		pêche	r_processus>instr-1
+papier d'emballage	papier		emballage	r_processus>instr-1
+camion de transport	camion		transport	r_processus>instr-1
+ciseaux d'élagage	ciseaux		élagage	r_processus>instr-1
+gilet de sauvetage	gilet		sauvetage	r_processus>instr-1
+table d'opération	table		opération	r_processus>instr-1
+lame de coupe	lame		coupe	r_processus>instr-1
+code d'accès	code		accès	r_processus>instr-1
+outil de travail	outil		travail	r_processus>instr-1
+robot de cuisine	robot		cuisine	r_processus>instr-1
+kit de réparation	kit		réparation	r_processus>instr-1
+crayon de dessin	crayon		dessin	r_processus>instr-1
+mèche de perçage	mèche		perçage	r_processus>instr-1
+cuillère de service	cuillère		service	r_processus>instr-1
+vis d'assemblage	vis		assemblage	r_processus>instr-1
+pinceau de peinture	pinceau		peinture	r_processus>instr-1
+stéthoscope d'auscultation	stéthoscope		auscultation	r_processus>instr-1
+machine d'impression	machine		impression	r_processus>instr-1
+chaussures de randonnée	chaussures		randonnée	r_processus>instr-1
+plaque de cuisson	plaque		cuisson	r_processus>instr-1
+plaquette de freinage	plaquette		freinage	r_processus>instr-1
+détecteur de fumée	détecteur		fumée	r_processus>instr-1
+voiture de course	voiture		course	r_processus>instr-1
+passoire d'égouttage	passoire		égouttage	r_processus>instr-1
+brosse de nettoyage	brosse		nettoyage	r_processus>instr-1
+clé de la serrure	clé	la	serrure	r_processus>instr-1
+clé de serrage	clé		serrage	r_processus>instr-1
+film d'emballage	film		emballage	r_processus>instr-1
+lunettes de lecture	lunettes		lecture	r_processus>instr-1
+lampe de lecture	lampe		lecture	r_processus>instr-1
+embout d'aspiration	embout		aspiration	r_processus>instr-1
+verre de dégustation	verre		dégustation	r_processus>instr-1
+béquille de marche	béquille		marche	r_processus>instr-1
+métier de tissage	métier		tissage	r_processus>instr-1
+lampe d'éclairage	lampe		éclairage	r_processus>instr-1
+skis de fond	skis		fond	r_processus>instr-1
+camion de livraison	camion		livraison	r_processus>instr-1
+échelle de secours	échelle		secours	r_processus>instr-1
+cartouche de filtrage	cartouche		filtrage	r_processus>instr-1
+trousse de secours	trousse		secours	r_processus>instr-1
+tracteur de labour	tracteur		labour	r_processus>instr-1
+clou de fixation	clou		fixation	r_processus>instr-1
+extincteur d'incendie	extincteur		incendie	r_processus>instr-1
+attelle d'immobilisation	attelle		immobilisation	r_processus>instr-1
+aiguille de couture	aiguille		couture	r_processus>instr-1
+tire-bouchon de la bouteille	tire-bouchon	la	bouteille	r_processus>instr-1
+matériel de camping	matériel		camping	r_processus>instr-1
+valise du voyageur	valise	le	voyageur	r_own-1
+sifflet de l'arbitre	sifflet	l'	arbitre	r_own-1
+yacht de l'armateur	yacht	l'	armateur	r_own-1
+appareil du photographe	appareil	le	photographe	r_own-1
+tablier du serveur	tablier	le	serveur	r_own-1
+scooter du livreur	scooter	le	livreur	r_own-1
+caisse du commerçant	caisse	le	commerçant	r_own-1
+avions de la compagnie	avions	la	compagnie	r_own-1
+étal du poissonnier	étal	le	poissonnier	r_own-1
+passeport du diplomate	passeport	le	diplomate	r_own-1
+collier du chien	collier	le	chien	r_own-1
+château du comte	château	le	comte	r_own-1
+téléphone de Thomas	téléphone		Thomas	r_own-1
+bibliothèque du collectionneur	bibliothèque	le	collectionneur	r_own-1
+guitare du musicien	guitare	le	musicien	r_own-1
+parapluie de la vieille dame	parapluie	la	vieille dame	r_own-1
+camion du livreur	camion	le	livreur	r_own-1
+badge de l'employé	badge	l'	employé	r_own-1
+carte du voyageur	carte	le	voyageur	r_own-1
+planche du surfeur	planche	le	surfeur	r_own-1
+fusil du soldat	fusil	le	soldat	r_own-1
+sac du randonneur	sac	le	randonneur	r_own-1
+casquette du garçon	casquette	le	garçon	r_own-1
+sac de la dame	sac	la	dame	r_own-1
+propriété de l'État	propriété	l'	État	r_own-1
+manteau de Julie	manteau		Julie	r_own-1
+clés du concierge	clés	le	concierge	r_own-1
+skis du moniteur	skis	le	moniteur	r_own-1
+écouteurs du passager	écouteurs	le	passager	r_own-1
+chevaux de l'écuyer	chevaux	l'	écuyer	r_own-1
+biens de l'héritier	biens	l'	héritier	r_own-1
+échoppe de l'artisan	échoppe	l'	artisan	r_own-1
+brevet de l'entreprise	brevet	l'	entreprise	r_own-1
+barque du passeur	barque	le	passeur	r_own-1
+jumelles de l'ornithologue	jumelles	l'	ornithologue	r_own-1
+clés du gardien	clés	le	gardien	r_own-1
+casque du motard	casque	le	motard	r_own-1
+jouets de l'enfant	jouets	l'	enfant	r_own-1
+violon de la soliste	violon	la	soliste	r_own-1
+navire du capitaine	navire	le	capitaine	r_own-1
+téléphone de l'adolescente	téléphone	l'	adolescente	r_own-1
+champs de l'agriculteur	champs	l'	agriculteur	r_own-1
+vélo du facteur	vélo	le	facteur	r_own-1
+atelier du menuisier	atelier	le	menuisier	r_own-1
+jet privé du président	jet privé	le	président	r_own-1
+troupeau du berger	troupeau	le	berger	r_own-1
+manteau du professeur	manteau	le	professeur	r_own-1
+cabinet de l'avocat	cabinet	l'	avocat	r_own-1
+niche du chien	niche	le	chien	r_own-1
+terres du propriétaire	terres	le	propriétaire	r_own-1
+gants du boxeur	gants	le	boxeur	r_own-1
+camionnette du plombier	camionnette	le	plombier	r_own-1
+livres du professeur	livres	le	professeur	r_own-1
+valise de la touriste	valise	la	touriste	r_own-1
+manteau de l'invité	manteau	l'	invité	r_own-1
+meute de loups	meute		loups	r_quantificateur
+groupe d'étudiants	groupe		étudiants	r_quantificateur
+mèche de cheveux	mèche		cheveux	r_quantificateur
+kilomètre de route	kilomètre		route	r_quantificateur
+heure de marche	heure		marche	r_quantificateur
+verre d'eau	verre		eau	r_quantificateur
+brin d'herbe	brin		herbe	r_quantificateur
+colonne de fumée	colonne		fumée	r_quantificateur
+heure de route	heure		route	r_quantificateur
+nuage de lait	nuage		lait	r_quantificateur
+caisse de bouteilles	caisse		bouteilles	r_quantificateur
+nuée de moustiques	nuée		moustiques	r_quantificateur
+feuille de papier	feuille		papier	r_quantificateur
+hectare de vigne	hectare		vigne	r_quantificateur
+paire de chaussettes	paire		chaussettes	r_quantificateur
+rouleau de papier	rouleau		papier	r_quantificateur
+année de travail	année		travail	r_quantificateur
+poignée de cerises	poignée		cerises	r_quantificateur
+année de service	année		service	r_quantificateur
+poignée de sable	poignée		sable	r_quantificateur
+filet d'oranges	filet		oranges	r_quantificateur
+liste de films	liste		films	r_quantificateur
+sac de ciment	sac		ciment	r_quantificateur
+botte de radis	botte		radis	r_quantificateur
+minute de silence	minute		silence	r_quantificateur
+paquet de cigarettes	paquet		cigarettes	r_quantificateur
+bouchée de gâteau	bouchée		gâteau	r_quantificateur
+essaim d'abeilles	essaim		abeilles	r_quantificateur
+litre de lait	litre		lait	r_quantificateur
+foule de curieux	foule		curieux	r_quantificateur
+pelote de laine	pelote		laine	r_quantificateur
+millier de spectateurs	millier		spectateurs	r_quantificateur
+barre de chocolat	barre		chocolat	r_quantificateur
+flaque d'huile	flaque		huile	r_quantificateur
+baril de pétrole	baril		pétrole	r_quantificateur
+cuillère de sirop	cuillère		sirop	r_quantificateur
+pincée de sel	pincée		sel	r_quantificateur
+tasse de café	tasse		café	r_quantificateur
+assiette de soupe	assiette		soupe	r_quantificateur
+million d'euros	million		euros	r_quantificateur
+bloc de glace	bloc		glace	r_quantificateur
+troupeau de vaches	troupeau		vaches	r_quantificateur
+grain de riz	grain		riz	r_quantificateur
+siècle d'histoire	siècle		histoire	r_quantificateur
+caisse de pommes	caisse		pommes	r_quantificateur
+couche de neige	couche		neige	r_quantificateur
+copeau de bois	copeau		bois	r_quantificateur
+stock de pièces	stock		pièces	r_quantificateur
+bouquet de persil	bouquet		persil	r_quantificateur
+gerbe de blé	gerbe		blé	r_quantificateur
+journée de travail	journée		travail	r_quantificateur
+rame de papier	rame		papier	r_quantificateur
+chauffeur du ministre	chauffeur	le	ministre	r_social_tie
+président du club	président	le	club	r_social_tie
+secrétaire du ministre	secrétaire	le	ministre	r_social_tie
+coach de l'équipe	coach	l'	équipe	r_social_tie
+grand-père de l'enfant	grand-père	l'	enfant	r_social_tie
+partenaire de l'entreprise	partenaire	l'	entreprise	r_social_tie
+responsable des stagiaires	responsable	les	stagiaires	r_social_tie
+ami de Jean	ami		Jean	r_social_tie
+conseiller du prince	conseiller	le	prince	r_social_tie
+épouse du pharaon	épouse	le	pharaon	r_social_tie
+nounou des jumeaux	nounou	les	jumeaux	r_social_tie
+chef du groupe	chef	le	groupe	r_social_tie
+prédécesseur du ministre	prédécesseur	le	ministre	r_social_tie
+subordonné du capitaine	subordonné	le	capitaine	r_social_tie
+voisin de la famille	voisin	la	famille	r_social_tie
+patient du docteur	patient	le	docteur	r_social_tie
+assistant du professeur	assistant	le	professeur	r_social_tie
+conseiller du président	conseiller	le	président	r_social_tie
+héritier du baron	héritier	le	baron	r_social_tie
+tuteur des orphelins	tuteur	les	orphelins	r_social_tie
+secrétaire du notaire	secrétaire	le	notaire	r_social_tie
+délégué de la classe	délégué	la	classe	r_social_tie
+juge des enfants	juge	les	enfants	r_social_tie
+tuteur de l'étudiant	tuteur	l'	étudiant	r_social_tie
+disciple du maître	disciple	le	maître	r_social_tie
+fils du roi	fils	le	roi	r_social_tie
+mère de Lucie	mère		Lucie	r_social_tie
+commandant de la garnison	commandant	la	garnison	r_social_tie
+père de l'enfant	père	l'	enfant	r_social_tie
+bailleur du locataire	bailleur	le	locataire	r_social_tie
+maire de la commune	maire	la	commune	r_social_tie
+sœur de Marie	sœur		Marie	r_social_tie
+avocat d'une femme battue	avocat	une	femme battue	r_social_tie
+sœur de la victime	sœur	la	victime	r_social_tie
+capitaine des pompiers	capitaine	les	pompiers	r_social_tie
+trésorier de l'association	trésorier	l'	association	r_social_tie
+porte-parole des grévistes	porte-parole	les	grévistes	r_social_tie
+chef de l'État	chef	l'	État	r_social_tie
+roi des Belges	roi	les	Belges	r_social_tie
+ami du président	ami	le	président	r_social_tie
+parrain de l'enfant	parrain	l'	enfant	r_social_tie
+camarade du soldat	camarade	le	soldat	r_social_tie
+mentor du débutant	mentor	le	débutant	r_social_tie
+allié du souverain	allié	le	souverain	r_social_tie
+gouvernante des enfants	gouvernante	les	enfants	r_social_tie
+élève du maître	élève	le	maître	r_social_tie
+nounou des enfants	nounou	les	enfants	r_social_tie
+copine de Thomas	copine		Thomas	r_social_tie
+entraîneur du club	entraîneur	le	club	r_social_tie
+successeur du fondateur	successeur	le	fondateur	r_social_tie
+mère du champion	mère	le	champion	r_social_tie
+collègue du directeur	collègue	le	directeur	r_social_tie
+empereur des Français	empereur	les	Français	r_social_tie
+capitaine du navire	capitaine	le	navire	r_social_tie
+maître du chien	maître	le	chien	r_social_tie
+berger du troupeau	berger	le	troupeau	r_social_tie
+film du réalisateur	film	le	réalisateur	r_product_of
+papier de la papeterie	papier	la	papeterie	r_product_of
+acier de l'aciérie	acier	l'	aciérie	r_product_of
+théorème de Pythagore	théorème		Pythagore	r_product_of
+clip du vidéaste	clip	le	vidéaste	r_product_of
+comète de Halley	comète		Halley	r_product_of
+chocolat du chocolatier	chocolat	le	chocolatier	r_product_of
+affiche du graphiste	affiche	le	graphiste	r_product_of
+chanson de Brel	chanson		Brel	r_product_of
+chaise du menuisier	chaise	le	menuisier	r_product_of
+sculpture du sculpteur	sculpture	le	sculpteur	r_product_of
+statue du sculpteur	statue	le	sculpteur	r_product_of
+triangle de Pascal	triangle		Pascal	r_product_of
+jeu du studio	jeu	le	studio	r_product_of
+violon du luthier	violon	le	luthier	r_product_of
+bijou de l'orfèvre	bijou	l'	orfèvre	r_product_of
+paradoxe de Zénon	paradoxe		Zénon	r_product_of
+album du groupe	album	le	groupe	r_product_of
+grille du ferronnier	grille	le	ferronnier	r_product_of
+lait de la vache	lait	la	vache	r_product_of
+dessin de l'illustrateur	dessin	l'	illustrateur	r_product_of
+venin du serpent	venin	le	serpent	r_product_of
+photos du photographe	photos	le	photographe	r_product_of
+broderie de la couturière	broderie	la	couturière	r_product_of
+logiciel du développeur	logiciel	le	développeur	r_product_of
+laine du mouton	laine	le	mouton	r_product_of
+thèse du doctorant	thèse	le	doctorant	r_product_of
+pièce de Molière	pièce		Molière	r_product_of
+chapeau de la modiste	chapeau	la	modiste	r_product_of
+sculptures de Camille Claudel	sculptures		Camille Claudel	r_product_of
+vaccin du laboratoire	vaccin	le	laboratoire	r_product_of
+message du président	message	le	président	r_product_of
+saucisson du charcutier	saucisson	le	charcutier	r_product_of
+plat du cuisinier	plat	le	cuisinier	r_product_of
+pièces de Shakespeare	pièces		Shakespeare	r_product_of
+films de Truffaut	films		Truffaut	r_product_of
+symphonie de Beethoven	symphonie		Beethoven	r_product_of
+tableaux de Rembrandt	tableaux		Rembrandt	r_product_of
+loi de Newton	loi		Newton	r_product_of
+toile de l'araignée	toile	l'	araignée	r_product_of
+fresque du muraliste	fresque	le	muraliste	r_product_of
+pain du boulanger	pain	le	boulanger	r_product_of
+soie du ver	soie	le	ver	r_product_of
+jugement de Salomon	jugement		Salomon	r_product_of
+maladie de Parkinson	maladie		Parkinson	r_product_of
+roman de l'écrivain	roman	l'	écrivain	r_product_of
+conjecture de Fermat	conjecture		Fermat	r_product_of
+sérum de l'institut	sérum	l'	institut	r_product_of
+romans de Zola	romans		Zola	r_product_of
+roman de Victor Hugo	roman		Victor Hugo	r_product_of
+fromage du fromager	fromage	le	fromager	r_product_of
+musique de Mozart	musique		Mozart	r_product_of
+théorie d'Einstein	théorie		Einstein	r_product_of
+article du journaliste	article	le	journaliste	r_product_of
+barrage du castor	barrage	le	castor	r_product_of

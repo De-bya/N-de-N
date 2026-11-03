@@ -1,0 +1,151 @@
+# r_social_tie — Lien social : A tient un rôle de 'A' vis-à-vis de B
+avocat d'une femme battue | r_social_tie
+chef du groupe | r_social_tie
+mère de Lucie | r_social_tie
+père de l'enfant | r_social_tie
+frère de Paul | r_social_tie
+sœur de Marie | r_social_tie
+fils du roi | r_social_tie
+fille du boulanger | r_social_tie
+épouse du président | r_social_tie
+mari de la chanteuse | r_social_tie
+oncle de Julie | r_social_tie
+tante du marié | r_social_tie
+cousin de Pierre | r_social_tie
+grand-père de la mariée | r_social_tie
+petit-fils du fondateur | r_social_tie
+ami de Jean | r_social_tie
+voisin de Marc | r_social_tie
+collègue du directeur | r_social_tie
+patron de l'ouvrier | r_social_tie
+secrétaire du ministre | r_social_tie
+assistant du professeur | r_social_tie
+élève du maître | r_social_tie
+disciple de Socrate | r_social_tie
+maître du chien | r_social_tie
+patient du docteur | r_social_tie
+client de l'avocat | r_social_tie
+coach de l'équipe | r_social_tie
+entraîneur du club | r_social_tie
+capitaine de l'équipe | r_social_tie
+président du club | r_social_tie
+maire de la ville | r_social_tie
+roi de France | r_social_tie
+reine d'Angleterre | r_social_tie
+capitaine du navire | r_social_tie
+général de l'armée | r_social_tie
+directeur de l'école | r_social_tie
+doyen de la faculté | r_social_tie
+parrain de l'enfant | r_social_tie
+marraine de la petite | r_social_tie
+fiancé de la princesse | r_social_tie
+veuve du soldat | r_social_tie
+successeur du président | r_social_tie
+prédécesseur du ministre | r_social_tie
+rival du champion | r_social_tie
+ennemi du peuple | r_social_tie
+allié de la France | r_social_tie
+complice du voleur | r_social_tie
+garde du roi | r_social_tie
+serviteur du comte | r_social_tie
+esclave du pharaon | r_social_tie
+tuteur de l'orphelin | r_social_tie
+nounou des enfants | r_social_tie
+aîné des enfants | r_social_tie
+bébé de la voisine | r_social_tie
+belle-mère de Sophie | r_social_tie
+gendre du notaire | r_social_tie
+neveu du curé | r_social_tie
+compagnon de Claire | r_social_tie
+copine de Thomas | r_social_tie
+partenaire du danseur | r_social_tie
+adversaire du boxeur | r_social_tie
+supérieur du lieutenant | r_social_tie
+subordonné du capitaine | r_social_tie
+employeur de la femme de ménage | r_social_tie
+locataire du propriétaire | r_social_tie
+bailleur de l'étudiant | r_social_tie
+héritier du duc | r_social_tie
+avocat de l'accusé | r_social_tie
+médecin de la reine | r_social_tie
+ambassadeur de France | r_social_tie
+porte-parole du gouvernement | r_social_tie
+conseiller du président | r_social_tie
+chef de l'État | r_social_tie
+leader du parti | r_social_tie
+trésorier de l'association | r_social_tie
+fan du chanteur | r_social_tie
+supporter du club | r_social_tie
+camarade du soldat | r_social_tie
+épouse du pharaon | r_social_tie
+sœur du marié | r_social_tie
+père de la mariée | r_social_tie
+mère du champion | r_social_tie
+frère du roi | r_social_tie
+sœur de la victime | r_social_tie
+cousin de l'accusé | r_social_tie
+oncle du garçon | r_social_tie
+grand-père de l'enfant | r_social_tie
+fils du fermier | r_social_tie
+fille du ministre | r_social_tie
+époux de la reine | r_social_tie
+fiancée du capitaine | r_social_tie
+ami du président | r_social_tie
+voisin de la famille | r_social_tie
+patron des ouvriers | r_social_tie
+chef de l'équipe | r_social_tie
+capitaine de l'équipage | r_social_tie
+entraîneur des joueurs | r_social_tie
+professeur des élèves | r_social_tie
+tuteur de l'étudiant | r_social_tie
+mentor du débutant | r_social_tie
+défenseur des victimes | r_social_tie
+procureur de la République | r_social_tie
+médecin de la famille | r_social_tie
+infirmière du patient | r_social_tie
+nounou des jumeaux | r_social_tie
+gouvernante des enfants | r_social_tie
+parrain du filleul | r_social_tie
+représentant des salariés | r_social_tie
+délégué de la classe | r_social_tie
+syndic de la copropriété | r_social_tie
+secrétaire de l'association | r_social_tie
+trésorier du comité | r_social_tie
+recteur de l'académie | r_social_tie
+maire de la commune | r_social_tie
+chef du village | r_social_tie
+roi des Belges | r_social_tie
+empereur des Français | r_social_tie
+berger du troupeau | r_social_tie
+bailleur du locataire | r_social_tie
+employeur du stagiaire | r_social_tie
+client de l'agence | r_social_tie
+partenaire de l'entreprise | r_social_tie
+beau-père de la jeune femme | r_social_tie
+belle-sœur du marié | r_social_tie
+neveu de la comtesse | r_social_tie
+filleul du parrain | r_social_tie
+héritier du baron | r_social_tie
+adversaire du candidat | r_social_tie
+allié du souverain | r_social_tie
+témoin de l'accusé | r_social_tie
+juge des enfants | r_social_tie
+tuteur des orphelins | r_social_tie
+assistante du député | r_social_tie
+conseiller du prince | r_social_tie
+chauffeur du ministre | r_social_tie
+secrétaire du notaire | r_social_tie
+apprenti du forgeron | r_social_tie
+disciple du maître | r_social_tie
+élève du violoniste | r_social_tie
+successeur du fondateur | r_social_tie
+remplaçant du gardien | r_social_tie
+porte-parole des grévistes | r_social_tie
+interprète de la délégation | r_social_tie
+capitaine des pompiers | r_social_tie
+colonel du régiment | r_social_tie
+commandant de la garnison | r_social_tie
+directeur du personnel | r_social_tie
+responsable des stagiaires | r_social_tie
+correspondant de la presse | r_social_tie
+ambassadeur de la France | r_social_tie

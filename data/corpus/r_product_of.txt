@@ -1,0 +1,148 @@
+# r_product_of — Auteur/créateur : A est produit par B (inclut les nominations : théorème de Pythagore)
+portrait de Van Gogh | r_product_of
+gâteau du pâtissier | r_product_of
+roman de Victor Hugo | r_product_of
+symphonie de Beethoven | r_product_of
+opéra de Verdi | r_product_of
+film de Spielberg | r_product_of
+poème de Baudelaire | r_product_of
+sculpture de Rodin | r_product_of
+chanson de Brel | r_product_of
+pièce de Molière | r_product_of
+théorème de Pythagore | r_product_of
+loi de Newton | r_product_of
+principe d'Archimède | r_product_of
+fable de La Fontaine | r_product_of
+toile de Monet | r_product_of
+pain du boulanger | r_product_of
+miel des abeilles | r_product_of
+toile de l'araignée | r_product_of
+nid de l'oiseau | r_product_of
+œufs de la poule | r_product_of
+barrage du castor | r_product_of
+terrier du lapin | r_product_of
+devoir de l'élève | r_product_of
+rapport de l'inspecteur | r_product_of
+lettre de la grand-mère | r_product_of
+message du président | r_product_of
+vaccin de Pasteur | r_product_of
+parfum de Chanel | r_product_of
+robe de Dior | r_product_of
+sac d'Hermès | r_product_of
+plat du chef | r_product_of
+recette de la grand-mère | r_product_of
+vin du vigneron | r_product_of
+fromage du fromager | r_product_of
+meuble de l'ébéniste | r_product_of
+vase du potier | r_product_of
+bijou de l'orfèvre | r_product_of
+bottes du bottier | r_product_of
+œuvre de Picasso | r_product_of
+tableaux de Rembrandt | r_product_of
+fresques de Michel-Ange | r_product_of
+musique de Mozart | r_product_of
+article du journaliste | r_product_of
+film du réalisateur | r_product_of
+plan de l'architecte | r_product_of
+logiciel de Microsoft | r_product_of
+maladie de Parkinson | r_product_of
+comète de Halley | r_product_of
+triangle de Pascal | r_product_of
+courbe de Gauss | r_product_of
+équation de Schrödinger | r_product_of
+dessin de l'enfant | r_product_of
+romans de Zola | r_product_of
+pièces de Shakespeare | r_product_of
+chansons de Piaf | r_product_of
+films de Truffaut | r_product_of
+sonates de Chopin | r_product_of
+contes de Perrault | r_product_of
+théorie d'Einstein | r_product_of
+lait de la vache | r_product_of
+soie du ver à soie | r_product_of
+perle de l'huître | r_product_of
+croissants du boulanger | r_product_of
+pâtisseries du pâtissier | r_product_of
+sculptures de Camille Claudel | r_product_of
+nouvelles de Maupassant | r_product_of
+essais de Montaigne | r_product_of
+cathédrale de l'architecte | r_product_of
+code du programmeur | r_product_of
+statue du sculpteur | r_product_of
+photos du photographe | r_product_of
+broderie de la couturière | r_product_of
+costumes du couturier | r_product_of
+tapis du tisserand | r_product_of
+rapport du comité | r_product_of
+loi du parlement | r_product_of
+jugement de Salomon | r_product_of
+paradoxe de Zénon | r_product_of
+conjecture de Fermat | r_product_of
+alphabet de Braille | r_product_of
+tarte de la pâtissière | r_product_of
+saucisson du charcutier | r_product_of
+bière du brasseur | r_product_of
+miel de l'apiculteur | r_product_of
+confiture de la grand-mère | r_product_of
+sculpture du sculpteur | r_product_of
+fresque du muraliste | r_product_of
+roman de l'écrivain | r_product_of
+poème du poète | r_product_of
+symphonie du compositeur | r_product_of
+chanson de l'auteur | r_product_of
+photographie du reporter | r_product_of
+toile du portraitiste | r_product_of
+gravure du graveur | r_product_of
+chaise du menuisier | r_product_of
+grille du ferronnier | r_product_of
+vitrail du verrier | r_product_of
+costume du tailleur | r_product_of
+robe de la couturière | r_product_of
+chapeau de la modiste | r_product_of
+chaussures du cordonnier | r_product_of
+violon du luthier | r_product_of
+horloge de l'horloger | r_product_of
+maquette du modéliste | r_product_of
+logiciel du développeur | r_product_of
+théorème du mathématicien | r_product_of
+vaccin du laboratoire | r_product_of
+voiture du constructeur | r_product_of
+acier de l'aciérie | r_product_of
+papier de la papeterie | r_product_of
+ciment de la cimenterie | r_product_of
+tissu de la filature | r_product_of
+œuf de la poule | r_product_of
+laine du mouton | r_product_of
+soie du ver | r_product_of
+cire des abeilles | r_product_of
+venin du serpent | r_product_of
+encre de la seiche | r_product_of
+croissant du boulanger | r_product_of
+sauce du chef | r_product_of
+plat du cuisinier | r_product_of
+menu du restaurateur | r_product_of
+cocktail du barman | r_product_of
+glace du glacier | r_product_of
+chocolat du chocolatier | r_product_of
+pâté du traiteur | r_product_of
+huile du moulin | r_product_of
+farine du meunier | r_product_of
+brique de la briqueterie | r_product_of
+poterie de l'artisan | r_product_of
+tableau du peintre | r_product_of
+dessin de l'illustrateur | r_product_of
+affiche du graphiste | r_product_of
+statue du fondeur | r_product_of
+rapport de l'expert | r_product_of
+thèse du doctorant | r_product_of
+traduction de l'interprète | r_product_of
+mélodie du musicien | r_product_of
+album du groupe | r_product_of
+clip du vidéaste | r_product_of
+jeu du studio | r_product_of
+site du webmaster | r_product_of
+prototype de l'ingénieur | r_product_of
+sérum de l'institut | r_product_of
+yaourt de la laiterie | r_product_of
+sucre de la raffinerie | r_product_of
+nectar de la fleur | r_product_of

@@ -1,0 +1,144 @@
+# r_objet>matière — Matière/composition : A est composé de, ou fait de la matière B
+cuillère de bois | r_objet>matière
+trône de fer | r_objet>matière
+tabouret de bois | r_objet>matière
+statue de marbre | r_objet>matière
+bague d'or | r_objet>matière
+collier de perles | r_objet>matière
+pull de laine | r_objet>matière
+chemise de lin | r_objet>matière
+robe de soie | r_objet>matière
+mur de briques | r_objet>matière
+maison de pierre | r_objet>matière
+table de chêne | r_objet>matière
+sac de cuir | r_objet>matière
+pont de béton | r_objet>matière
+cabane de rondins | r_objet>matière
+couteau d'acier | r_objet>matière
+vase de porcelaine | r_objet>matière
+bol de terre cuite | r_objet>matière
+toit de chaume | r_objet>matière
+toit d'ardoise | r_objet>matière
+chapeau de paille | r_objet>matière
+sculpture de bronze | r_objet>matière
+médaille d'argent | r_objet>matière
+statue de cire | r_objet>matière
+bonhomme de neige | r_objet>matière
+château de sable | r_objet>matière
+soupe de légumes | r_objet>matière
+salade de fruits | r_objet>matière
+confiture de fraises | r_objet>matière
+purée de carottes | r_objet>matière
+pain de seigle | r_objet>matière
+galette de sarrasin | r_objet>matière
+coulis de framboise | r_objet>matière
+muraille de pierre | r_objet>matière
+sol de marbre | r_objet>matière
+plancher de chêne | r_objet>matière
+escalier de bois | r_objet>matière
+porte d'acier | r_objet>matière
+grille de fer | r_objet>matière
+barrière de bambou | r_objet>matière
+panier d'osier | r_objet>matière
+corde de chanvre | r_objet>matière
+filet de nylon | r_objet>matière
+nappe de lin | r_objet>matière
+drap de satin | r_objet>matière
+rideau de velours | r_objet>matière
+veste de cuir | r_objet>matière
+bottes de caoutchouc | r_objet>matière
+gants de latex | r_objet>matière
+flûte de bambou | r_objet>matière
+peigne d'ivoire | r_objet>matière
+couronne d'or | r_objet>matière
+bracelet d'argent | r_objet>matière
+épée d'acier | r_objet>matière
+armure de fer | r_objet>matière
+statue de pierre | r_objet>matière
+tour de verre | r_objet>matière
+palais de glace | r_objet>matière
+soldat de plomb | r_objet>matière
+poupée de chiffon | r_objet>matière
+mur de béton | r_objet>matière
+digue de terre | r_objet>matière
+chemin de terre | r_objet>matière
+sac de toile | r_objet>matière
+sac de jute | r_objet>matière
+boule de neige | r_objet>matière
+boule de cristal | r_objet>matière
+tasse de porcelaine | r_objet>matière
+assiette de faïence | r_objet>matière
+bijou de jade | r_objet>matière
+collier d'ambre | r_objet>matière
+buste de plâtre | r_objet>matière
+maquette de carton | r_objet>matière
+tuyau de plomb | r_objet>matière
+câble de cuivre | r_objet>matière
+fil d'acier | r_objet>matière
+manteau de fourrure | r_objet>matière
+jus d'orange | r_objet>matière
+gâteau de riz | r_objet>matière
+omelette de champignons | r_objet>matière
+gobelet de plastique | r_objet>matière
+poutre d'acier | r_objet>matière
+chemise de coton | r_objet>matière
+mur de brique | r_objet>matière
+bague d'argent | r_objet>matière
+vase d'argile | r_objet>matière
+portail de fer | r_objet>matière
+bocal de verre | r_objet>matière
+assiette de porcelaine | r_objet>matière
+escalier de pierre | r_objet>matière
+foulard de soie | r_objet>matière
+dalle de béton | r_objet>matière
+tuyau de cuivre | r_objet>matière
+boîte de carton | r_objet>matière
+pneu de caoutchouc | r_objet>matière
+bouchon de liège | r_objet>matière
+statuette de bronze | r_objet>matière
+cloison de plâtre | r_objet>matière
+jouet de bois | r_objet>matière
+bougie de cire | r_objet>matière
+comptoir de zinc | r_objet>matière
+casserole d'aluminium | r_objet>matière
+couverts d'étain | r_objet>matière
+pièce d'or | r_objet>matière
+fauteuil de rotin | r_objet>matière
+échelle de bambou | r_objet>matière
+sol de carrelage | r_objet>matière
+mur de torchis | r_objet>matière
+bol de faïence | r_objet>matière
+pot de terre cuite | r_objet>matière
+tapis de jute | r_objet>matière
+chaussures de daim | r_objet>matière
+veste de tweed | r_objet>matière
+sculpture de glace | r_objet>matière
+collier de nacre | r_objet>matière
+manche de corne | r_objet>matière
+pommeau de jade | r_objet>matière
+charpente de sapin | r_objet>matière
+armoire de noyer | r_objet>matière
+buffet d'acajou | r_objet>matière
+colonne de granit | r_objet>matière
+poêle de fonte | r_objet>matière
+blouse de polyester | r_objet>matière
+chapeau de feutre | r_objet>matière
+tablier de vinyle | r_objet>matière
+lampe d'albâtre | r_objet>matière
+mosaïque de céramique | r_objet>matière
+mur de pisé | r_objet>matière
+fil de nylon | r_objet>matière
+flacon de cristal | r_objet>matière
+boucle de laiton | r_objet>matière
+lanterne de papier | r_objet>matière
+manche d'os | r_objet>matière
+bijou de corail | r_objet>matière
+coque de plexiglas | r_objet>matière
+évier d'inox | r_objet>matière
+monture de titane | r_objet>matière
+emballage de polystyrène | r_objet>matière
+écharpe de cachemire | r_objet>matière
+robe de satin | r_objet>matière
+matelas de mousse | r_objet>matière
+revêtement de linoléum | r_objet>matière
+brosse de crin | r_objet>matière

@@ -1,0 +1,148 @@
+# r_processus>patient — Patient : A est la nominalisation d'une action que B subit
+travail du bois | r_processus>patient
+ouverture de la porte | r_processus>patient
+construction de la maison | r_processus>patient
+lavage de la voiture | r_processus>patient
+coupe des cheveux | r_processus>patient
+réparation du toit | r_processus>patient
+peinture du mur | r_processus>patient
+lecture du livre | r_processus>patient
+cuisson du gâteau | r_processus>patient
+découpe de la viande | r_processus>patient
+abattage des arbres | r_processus>patient
+vente de la maison | r_processus>patient
+achat du terrain | r_processus>patient
+location de l'appartement | r_processus>patient
+nettoyage de la cuisine | r_processus>patient
+rangement de la chambre | r_processus>patient
+traduction du texte | r_processus>patient
+correction des copies | r_processus>patient
+publication de l'article | r_processus>patient
+destruction du pont | r_processus>patient
+démolition de l'immeuble | r_processus>patient
+rénovation de l'église | r_processus>patient
+restauration du tableau | r_processus>patient
+livraison du colis | r_processus>patient
+envoi de la lettre | r_processus>patient
+fermeture du magasin | r_processus>patient
+arrestation du voleur | r_processus>patient
+libération des otages | r_processus>patient
+élection du maire | r_processus>patient
+nomination du ministre | r_processus>patient
+condamnation de l'accusé | r_processus>patient
+vaccination des enfants | r_processus>patient
+adoption du chiot | r_processus>patient
+soin des malades | r_processus>patient
+traitement des déchets | r_processus>patient
+recyclage du papier | r_processus>patient
+transport des marchandises | r_processus>patient
+chargement du camion | r_processus>patient
+récolte du blé | r_processus>patient
+cueillette des pommes | r_processus>patient
+labour du champ | r_processus>patient
+arrosage des plantes | r_processus>patient
+taille de la haie | r_processus>patient
+tonte de la pelouse | r_processus>patient
+traite des vaches | r_processus>patient
+élevage des moutons | r_processus>patient
+dressage du chien | r_processus>patient
+capture du lion | r_processus>patient
+assassinat du président | r_processus>patient
+enlèvement de l'enfant | r_processus>patient
+vol du tableau | r_processus>patient
+cambriolage de la banque | r_processus>patient
+découverte du trésor | r_processus>patient
+exploration de la grotte | r_processus>patient
+conquête de la Lune | r_processus>patient
+analyse du sang | r_processus>patient
+mesure de la température | r_processus>patient
+calcul du prix | r_processus>patient
+lancement de la fusée | r_processus>patient
+allumage du feu | r_processus>patient
+extinction de l'incendie | r_processus>patient
+fabrication des jouets | r_processus>patient
+remplissage du réservoir | r_processus>patient
+vidange du moteur | r_processus>patient
+gonflage des pneus | r_processus>patient
+repassage du linge | r_processus>patient
+épluchage des légumes | r_processus>patient
+signature du contrat | r_processus>patient
+annulation du vol | r_processus>patient
+réservation de l'hôtel | r_processus>patient
+installation du chauffage | r_processus>patient
+entretien de la chaudière | r_processus>patient
+surveillance des frontières | r_processus>patient
+protection des forêts | r_processus>patient
+pollution de la rivière | r_processus>patient
+déménagement des meubles | r_processus>patient
+broyage du grain | r_processus>patient
+cuisson des pâtes | r_processus>patient
+dégustation du vin | r_processus>patient
+sauvetage des naufragés | r_processus>patient
+ouverture de la fenêtre | r_processus>patient
+destruction du village | r_processus>patient
+construction du barrage | r_processus>patient
+rénovation de la façade | r_processus>patient
+réparation du moteur | r_processus>patient
+nettoyage des vitres | r_processus>patient
+taille des rosiers | r_processus>patient
+élagage des arbres | r_processus>patient
+cueillette des fraises | r_processus>patient
+broyage des olives | r_processus>patient
+cuisson du riz | r_processus>patient
+congélation des légumes | r_processus>patient
+fonte du beurre | r_processus>patient
+séchage du linge | r_processus>patient
+repassage des chemises | r_processus>patient
+tri des déchets | r_processus>patient
+recyclage du plastique | r_processus>patient
+traitement des eaux | r_processus>patient
+filtrage de l'air | r_processus>patient
+raffinage du pétrole | r_processus>patient
+extraction du charbon | r_processus>patient
+forage du puits | r_processus>patient
+creusement du tunnel | r_processus>patient
+pavage de la route | r_processus>patient
+peinture du plafond | r_processus>patient
+vernissage du parquet | r_processus>patient
+polissage du marbre | r_processus>patient
+ponçage de la planche | r_processus>patient
+soudure des tuyaux | r_processus>patient
+assemblage des pièces | r_processus>patient
+emballage des colis | r_processus>patient
+livraison des marchandises | r_processus>patient
+numérisation des archives | r_processus>patient
+traduction du roman | r_processus>patient
+relecture du manuscrit | r_processus>patient
+diffusion du film | r_processus>patient
+annulation du concert | r_processus>patient
+report de la réunion | r_processus>patient
+évacuation du stade | r_processus>patient
+inondation des caves | r_processus>patient
+stérilisation des instruments | r_processus>patient
+vaccination des troupeaux | r_processus>patient
+ferrage du cheval | r_processus>patient
+dressage du chiot | r_processus>patient
+abattage du bétail | r_processus>patient
+plumage de la volaille | r_processus>patient
+écaillage du poisson | r_processus>patient
+pétrissage de la pâte | r_processus>patient
+fermentation du raisin | r_processus>patient
+distillation de l'alcool | r_processus>patient
+torréfaction du café | r_processus>patient
+mouture des grains | r_processus>patient
+tamisage de la farine | r_processus>patient
+salage du jambon | r_processus>patient
+fumage du saumon | r_processus>patient
+macération des fruits | r_processus>patient
+embouteillage du vin | r_processus>patient
+étiquetage des bouteilles | r_processus>patient
+déchargement de la cargaison | r_processus>patient
+amarrage du bateau | r_processus>patient
+remorquage de l'épave | r_processus>patient
+démontage de l'échafaudage | r_processus>patient
+installation du logiciel | r_processus>patient
+compression des fichiers | r_processus>patient
+sauvegarde des données | r_processus>patient
+suppression du compte | r_processus>patient
+chiffrement des messages | r_processus>patient
