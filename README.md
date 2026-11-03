@@ -55,30 +55,142 @@ d'identité** (on parle de « signature ») :
 4. **On le teste** sur les 812 autres exemples, qu'il n'a jamais vus, et on compte ses bonnes
    réponses.
 
+## Comment ça marche, en détail
+
+**Les traits.** Chaque expression devient un vecteur d'environ 150 traits non nuls, tous calculés
+avec l'API JeuxDeMots. Les familles H, SST, TRT et DEF sont celles de l'article.
+
+| Famille | Ce qu'elle décrit | Relation JeuxDeMots utilisée |
+|---|---|---|
+| H | les 40 hyperonymes les plus forts (« tabouret » → meuble, siège) | `r_isa` |
+| SST | la catégorie générale (`_INFO-SEM-PLACE`, `_INFO-SEM-THING-CONCRETE`…) | `r_infopot` |
+| TRT | combien de fois le mot participe à chaque type de relation (lieu, partie, agent, matière…) | 36 types de relations |
+| POS | catégorie, genre, nombre, et le lemme pour un pluriel (« chevaux » → « cheval ») | `r_pos`, `r_lemma` |
+| AB | les relations qui relient directement A et B (« coque » → `r_holo` → « bateau ») | toutes |
+| DEF | l'article devant B : présent ou non, défini ou non, nom propre ou non | — (tiré de l'expression) |
+
+Les poids de JeuxDeMots sont passés en log(1 + poids), et les relations de poids négatif sont
+ignorées. La famille AB n'est pas utilisée dans l'article : nous donnons donc les résultats
+avec et sans elle.
+
+**Le modèle.** Une régression logistique multinomiale (scikit-learn) apprend un poids pour
+chaque trait et chaque relation. Chaque bloc de traits (A, B, liens A→B, article) est
+normalisé séparément, pour qu'aucun ne domine parce qu'il a plus de traits. Pour comparer,
+nous avons aussi réimplémenté GRASP-it, l'algorithme à règles de l'article : chaque exemple
+devient une règle, les règles proches fusionnent, et une expression reçoit la relation de la
+règle la plus proche (similarité cosinus).
+
+**La rapidité.** Les fiches d'identité sont calculées une fois et gardées en cache. Pour un mot
+inconnu, les requêtes JeuxDeMots partent en parallèle avec une limite de 0,8 seconde. La
+prédiction utilise un modèle allégé (numpy seul), qui se charge en 0,14 seconde.
+
 ## Les résultats
 
-**Le programme trouve la bonne relation dans 89 % des cas** (722 expressions sur 812 qu'il
-n'avait jamais vues).
+**Avec les mêmes informations que l'article, notre programme obtient un F1 de 0,88, contre 0,80
+pour l'article.** En ajoutant les liens directs entre A et B, il monte à 0,89 : il trouve la
+bonne relation pour 722 des 812 expressions de test (89 %).
 
-| | Score F1 (sur 1) |
-|---|---|
-| **Notre programme** | **0,89** |
-| Notre programme, avec seulement les informations utilisées par l'article | 0,88 |
-| L'article de référence | 0,80 |
+Le score F1 combine deux questions : quand le programme répond une relation, a-t-il raison
+(précision) ? Et retrouve-t-il tous les exemples de cette relation (rappel) ? 1 serait parfait.
+C'est la moyenne sur les 15 relations (F1 macro), comme dans l'article.
 
-Le score F1 combine deux questions : quand le programme répond une relation, a-t-il raison ?
-Et retrouve-t-il tous les exemples de cette relation ? 1 serait parfait.
+### Vue d'ensemble
 
-**Ce qu'il réussit le mieux** : la matière (« cuillère de bois »), les propriétés (« sagesse
-du vieillard ») et les représentations (« peinture d'un paysage ») sont reconnues dans au moins
-93 % des cas.
+| | Article (GRASP-it) | Nous, sans liens A→B | Nous, avec liens A→B |
+|---|---|---|---|
+| Précision | 80,3 % | 88,4 % | **89,1 %** |
+| Rappel | 79,8 % | 88,3 % | **89,0 %** |
+| **F1 macro** | 0,795 | 0,883 | **0,890** |
+| Exemples d'entraînement / de test | 750 / 450 | 1352 / 812 | 1352 / 812 |
+| Temps d'apprentissage | — | 5 s | 5 s |
+| Temps de réponse (mots connus) | 206 ms * | 4,5 ms | 4,5 ms |
 
-**Ce qui reste difficile** : distinguer celui qui fait l'action de celui qui la subit
-(« dressage du chiot » : le chiot est dressé, il ne dresse pas). Il confond aussi parfois le
-lieu et l'origine : les crocodiles **du** Nil y vivent, alors que le bœuf **de** Kobe en vient.
+\* L'article mesure 92,78 s pour classer ses 450 exemples de test, soit environ 206 ms par expression.
 
-Le programme est rapide : **environ 5 millièmes de seconde** pour répondre quand il connaît
-déjà les mots, et **moins d'une seconde** pour un mot qu'il n'a jamais vu.
+### Ce que chaque famille d'informations apporte
+
+On ajoute les familles une par une, comme dans les tableaux 2 et 4 de l'article (F1 macro sur
+le test) :
+
+| Informations utilisées | Article (GRASP-it) | Notre GRASP-it | **Notre programme** |
+|---|---|---|---|
+| H (hyperonymes) | 0,653 | 0,537 | **0,747** |
+| H + SST | 0,691 | 0,549 | **0,775** |
+| H + TRT | 0,767 | 0,612 | **0,837** |
+| H + TRT + SST | 0,772 | 0,653 | **0,853** |
+| H + TRT + SST + DEF | 0,795 | 0,658 | **0,870** |
+| + POS | — | — | **0,883** |
+| + liens A→B | — | — | **0,890** |
+| liens A→B seuls | — | — | 0,510 |
+
+- **Notre programme fait mieux que l'article à chaque ligne**, de 7 à 9 points.
+- **TRT est la famille la plus utile** (+9 points par rapport à H seul), comme dans l'article.
+- **L'article devant B (DEF) aide** : +1,7 point. C'est lui qui sépare « photo de famille »
+  (thème) de « photo d'une famille » (représentation).
+- **Les liens directs A→B n'apportent que 0,7 point**, et seuls ils ne font que 0,51. Le gain ne
+  vient donc pas du fait que JeuxDeMots « connaît déjà la réponse », mais de la façon
+  d'apprendre.
+- **Notre réimplémentation de GRASP-it** suit la même progression que l'article, mais avec des
+  scores plus bas. Notre corpus est différent, et l'article ne précise pas tous les détails de
+  l'algorithme. À données égales, la régression logistique gagne 21 points sur GRASP-it.
+
+### Stabilité
+
+Le découpage entraînement / test pourrait favoriser un modèle par hasard. Nous avons donc refait
+l'évaluation en validation croisée sur les 2164 exemples (5 découpages différents) :
+F1 = **0,891 ± 0,013** sans liens A→B, et **0,906 ± 0,017** avec. Les résultats sur le test fixe
+sont confirmés.
+
+### Relation par relation, comparé à l'article
+
+F1 de notre programme sans liens A→B (mêmes informations que l'article), face au tableau 4 de
+l'article :
+
+| Relation | Article | Nous | Écart |
+|---|---|---|---|
+| Caractéristique | 0,59 | **0,97** | +0,38 |
+| Conséquence | 0,69 | **0,94** | +0,25 |
+| Qui subit l'action (patient) | 0,71 | **0,86** | +0,15 |
+| Possession | 0,69 | **0,83** | +0,14 |
+| Représentation | 0,82 | **0,93** | +0,11 |
+| Matière | 0,83 | **0,93** | +0,10 |
+| Auteur / créateur | 0,77 | **0,86** | +0,09 |
+| Instrument | 0,84 | **0,91** | +0,07 |
+| Lieu | 0,80 | **0,85** | +0,05 |
+| Qui fait l'action (agent) | 0,79 | **0,84** | +0,05 |
+| Thème (topic) | 0,77 | **0,81** | +0,04 |
+| Lien social | 0,92 | **0,94** | +0,02 |
+| Quantité | **0,84** | 0,83 | −0,01 |
+| Origine | **0,95** | 0,90 | −0,05 |
+| Partie d'un tout | **0,90** | 0,84 | −0,06 |
+| **Moyenne** | 0,795 | **0,883** | +0,09 |
+
+- **12 relations sur 15 progressent.** Le plus grand gain porte sur la caractéristique,
+  la relation la plus faible de l'article (0,59 → 0,97) : les types sémantiques SST signalent
+  bien les mots abstraits comme « sagesse » ou « cruauté ».
+- **Origine, partie d'un tout et quantité restent un peu en dessous** de l'article.
+- **Les liens A→B aident surtout la partie d'un tout** (0,84 → 0,92, grâce à `r_holo` dans
+  JeuxDeMots) et l'auteur (0,86 → 0,92). Ils font en revanche un peu baisser la conséquence et
+  le lien social, d'où un gain total modeste.
+
+### Les erreurs les plus fréquentes
+
+Sur les 90 erreurs du programme avec liens A→B :
+
+| Attendu → prédit | Nombre | Exemples |
+|---|---|---|
+| agent → patient | 7 | jugement du tribunal, croissance des plantes |
+| thème → instrument | 4 | rayon de bricolage, permis de chasse |
+| lieu → origine | 4 | crocodiles du Nil, canicule de Séville |
+| quantité → thème | 4 | année de travail, siècle d'histoire |
+| origine → lieu | 3 | bœuf de Kobe, cigares de La Havane |
+
+Les erreurs se font entre relations proches par le sens :
+- **Agent et patient** se distinguent par le rôle de B dans l'action, pas par ce qu'est B :
+  dans « dressage du chiot », le chiot subit l'action.
+- **Lieu et origine** ont les mêmes B (des lieux) : seule la nature de A les sépare.
+- **Certains exemples sont ambigus**, ou annotés de façon inégale dans le corpus : « permis de
+  chasse » est annoté thème, mais « permis de conduire » instrument.
 
 ## Exemple
 
