@@ -1,4 +1,4 @@
-# Résultats — étape 3
+# Résultats 
 
 Train : 1352 formes, test : 812 formes, 15 relations.
 
