@@ -14,3 +14,6 @@ venv/
 Thumbs.db
 
 # reports/
+
+# Documents personnels (non partagés)
+perso/
