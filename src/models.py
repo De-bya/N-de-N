@@ -102,7 +102,9 @@ class LinearModel:
     Les vecteurs sont normalisés L2 par bloc (A, B, AB/BA, DEF) pour qu'aucun
     bloc ne domine simplement parce qu'il a plus de traits."""
 
-    def __init__(self, C: float = 3.0):
+    # C (inverse de la régularisation) choisi en validation croisée 3x5 :
+    # 3 -> 0,902 ; 10 -> 0,906 ; 50 -> 0,910 ; 100 -> 0,910 ; 300 -> 0,903 ; 1000 -> 0,892
+    def __init__(self, C: float = 50.0):
         self.C = C
 
     _blocks = staticmethod(block_normalize)
