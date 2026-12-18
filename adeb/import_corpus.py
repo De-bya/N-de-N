@@ -10,18 +10,16 @@ Les exemples retenus sont ajoutés à la fin du fichier de leur relation
 (sous un commentaire seulement si --source est donné).
 
 Usage :
-    python src/import_corpus.py CHEMIN... [--source "commentaire"] [--exclude "syntagme"] [--dry-run]
+    python -X utf8 -m adeb.import_corpus CHEMIN... [--source "commentaire"] [--exclude "syntagme"] [--dry-run]
 """
 import argparse
 import csv
 import re
-import sys
 import unicodedata
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from corpus import CORPUS_DIR, RELATIONS, load_corpus  # noqa: E402
-from parse import normalize, split_genitive  # noqa: E402
+from .corpus import CORPUS_DIR, RELATIONS, load_corpus
+from .preprocess import normalize, split_genitive
 
 ALIASES = {"r_holonymie": "r_holo"}
 

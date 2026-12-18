@@ -1,4 +1,5 @@
-"""Découpage d'une forme génitive « A de B » en (A, préposition, déterminant, B)."""
+"""Prétraitement : découpage d'une forme génitive « A de B » en (A, déterminant, B)
+(segmentation, prépositions multiples, traits de définitude du complément)."""
 import re
 from dataclasses import dataclass
 
@@ -70,6 +71,17 @@ def split_genitive(phrase: str) -> Genitive | None:
     """Coupure par défaut : la première préposition « de »."""
     c = candidates(phrase)
     return c[0] if c else None
+
+
+def choose_split(phrase: str, exists) -> Genitive | None:
+    """[Choix] Prépositions multiples : on garde la première coupure (de gauche à droite)
+    dont A et B existent dans la KB (`exists(terme) -> bool`, essayé aussi en minuscules) ;
+    si aucune ne convient, la première coupure."""
+    cands = candidates(phrase)
+    if not cands:
+        return None
+    known = lambda t: exists(t) or exists(t.lower())  # noqa: E731
+    return next((g for g in cands if known(g.a) and known(g.b)), cands[0])
 
 
 if __name__ == "__main__":

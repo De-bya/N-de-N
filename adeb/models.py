@@ -4,7 +4,6 @@
   fusion des règles similaires, classement par similarité cosinus moyenne).
 - LinearModel : régression logistique sur le pseudo-embedding complet.
 """
-import sys
 from pathlib import Path
 
 import numpy as np
@@ -13,8 +12,7 @@ from sklearn.feature_extraction import DictVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.preprocessing import normalize
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from features import block_normalize, select  # noqa: E402,F401  (select réexporté)
+from .signature import block_normalize, select
 
 
 def _split_ab(features: dict):

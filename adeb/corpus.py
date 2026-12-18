@@ -1,19 +1,17 @@
 """Chargement, validation et découpage train/test du corpus « A de B | r_type ».
 
 Usage :
-    python src/corpus.py                 # validation du format + doublons + split
-    python src/corpus.py --check-jdm     # + vérifie que A et B existent dans JDM
+    python -X utf8 -m adeb.corpus                 # validation du format + doublons + split
+    python -X utf8 -m adeb.corpus --check-jdm     # + vérifie que A et B existent dans JDM
 """
 import argparse
 import random
-import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from parse import candidates, normalize, split_genitive  # noqa: E402
+from .preprocess import candidates, normalize, split_genitive
 
 ROOT = Path(__file__).resolve().parent.parent
 CORPUS_DIR = ROOT / "data" / "corpus"
@@ -61,7 +59,7 @@ def find_duplicates(examples):
 
 def check_jdm(examples, workers: int = 2):
     """Choisit la coupure A/B dont les deux termes existent dans JDM et liste les absents."""
-    from jdm_client import JDM
+    from .jdm_client import JDM
     jdm = JDM()
     terms = {t for phrase, *_ in examples for g in candidates(phrase) for t in (g.a, g.b)}
     terms |= {t.lower() for t in terms}

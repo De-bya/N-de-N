@@ -3,19 +3,17 @@ des formes « A de B » du split, dans data/features/{train,test}.jsonl.
 
 Long la première fois (requêtes JDM), instantané ensuite (cache SQLite).
 
-Usage : python -X utf8 src/build_features.py [--workers 3]
+Usage : python -X utf8 -m adeb.build_features [--workers 3]
 """
 import argparse
 import csv
 import json
-import sys
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from features import SignatureBuilder  # noqa: E402
-from parse import Genitive  # noqa: E402
+from .signature import SignatureBuilder
+from .preprocess import Genitive
 
 ROOT = Path(__file__).resolve().parent.parent
 SPLIT_DIR = ROOT / "data" / "split"

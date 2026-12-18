@@ -1,9 +1,9 @@
 """Prédit la (ou les) relation(s) sémantique(s) d'une forme « A de B ».
 
 Usage :
-    python -X utf8 src/predict.py "désert d'Algérie" "tabouret de bois"
-    python -X utf8 src/predict.py -i                 # mode interactif
-    python -X utf8 src/predict.py -f phrases.txt     # une forme par ligne
+    python -X utf8 -m adeb.predict "désert d'Algérie" "tabouret de bois"
+    python -X utf8 -m adeb.predict -i                 # mode interactif
+    python -X utf8 -m adeb.predict -f phrases.txt     # une forme par ligne
 Options :
     --explain   affiche les traits qui ont le plus pesé dans la décision
     --budget S  temps max accordé aux requêtes JDM pour un terme jamais vu (défaut 0.8 s)
@@ -13,16 +13,14 @@ N'importe pas scikit-learn : le modèle léger (models/model_light.joblib) se ch
 en une fraction de seconde et la prédiction elle-même prend moins d'1 ms.
 """
 import argparse
-import sys
 import time
 from pathlib import Path
 
 import joblib
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from features import SignatureBuilder, _start, block_normalize, select  # noqa: E402
-from parse import candidates  # noqa: E402
+from .signature import SignatureBuilder, _start, block_normalize, select
+from .preprocess import candidates
 
 ROOT = Path(__file__).resolve().parent.parent
 LIGHT_PATH = ROOT / "models" / "model_light.joblib"

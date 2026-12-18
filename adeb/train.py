@@ -1,18 +1,16 @@
 """Entraîne le modèle final sur tout le corpus (train + test) et le sauvegarde.
 
-Usage : python -X utf8 src/train.py [--no-ab]
+Usage : python -X utf8 -m adeb.train [--no-ab]
   --no-ab : sans les relations directes A->B de JDM (configuration comparable à l'article)
 """
 import argparse
-import sys
 import time
 from pathlib import Path
 
 import joblib
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from evaluate import load  # noqa: E402
-from models import LinearModel, select  # noqa: E402
+from .evaluate import load
+from .models import LinearModel, select
 
 ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = ROOT / "models" / "model.joblib"

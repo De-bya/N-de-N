@@ -1,11 +1,10 @@
 """Entraînement et évaluation : GRASP-it (réimplémentation) et régression logistique,
 avec ablations des familles de traits, comparées aux résultats de l'article.
 
-Usage : python -X utf8 src/evaluate.py
+Usage : python -X utf8 -m adeb.evaluate
 Écrit reports/resultats.md.
 """
 import json
-import sys
 import time
 from collections import Counter
 from pathlib import Path
@@ -14,8 +13,7 @@ import numpy as np
 from sklearn.metrics import classification_report, confusion_matrix, precision_recall_fscore_support
 from sklearn.model_selection import StratifiedKFold
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-from models import GraspIt, LinearModel, select  # noqa: E402
+from .models import GraspIt, LinearModel, select
 
 ROOT = Path(__file__).resolve().parent.parent
 FEAT_DIR = ROOT / "data" / "features"
