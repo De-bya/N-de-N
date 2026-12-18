@@ -15,256 +15,319 @@ toujours dire la même chose :
 | photo **d'une** famille | une **représentation** : la photo montre une famille |
 | photo **de** famille | un **thème** : une photo « de famille », comme un genre |
 
-Un humain comprend tout de suite la différence. Pour un ordinateur, « tabouret de bois » et
-« saucisse de Toulouse » ont exactement la même forme : un nom, « de », un autre nom.
+Pour un ordinateur, « tabouret de bois » et « saucisse de Toulouse » ont la même forme : un nom,
+« de », un autre nom. **Le but : deviner automatiquement la relation cachée derrière « A de B »**,
+parmi les 15 types de l'article de H. Guenoune et M. Lafourcade (IC@PFIA 2024).
 
-**Le but du projet : apprendre à un programme à deviner quelle relation se cache derrière
-« A de B ».** Nous utilisons les 15 types de relations définis dans l'article de recherche
-de H. Guenoune et M. Lafourcade (IC@PFIA 2024), dont ce projet reprend le travail.
+Le projet suit le TP « A de B ». On reproduit d'abord l'algorithme de l'article, **GRASP-it**
+(le *socle*), avec ses trois expériences. Puis on le compare à des **variantes**, dans les mêmes
+conditions.
 
-## L'idée : regarder ce que l'on sait des mots
+## L'idée en deux phrases
 
-Pour deviner la relation, le programme ne regarde pas la phrase : il regarde **ce qu'on sait
-de A et de B**.
+1. **Chaque mot reçoit une « fiche d'identité »** (une *signature*), construite avec le réseau
+   lexical **JeuxDeMots** : ce qu'il est (« tabouret » est un meuble), sa catégorie générale
+   (objet, lieu, personne…), les relations dans lesquelles il apparaît souvent, et l'article
+   devant B (« photo **d'une** famille » ≠ « photo **de** famille »).
+2. **GRASP-it apprend des règles** : chaque exemple devient une règle (fiche de A, fiche de B,
+   relation) ; les règles de même relation qui se ressemblent fusionnent ; une nouvelle
+   expression reçoit la relation de la règle la plus proche (similarité cosinus).
 
-Ces connaissances viennent de **JeuxDeMots**, un grand réseau de mots construit par des
-milliers de joueurs. On y trouve des millions de liens comme :
+## Installation
 
-- « bois » **est une** matière ;
-- « Toulouse » **est une** ville ;
-- « coque » **fait partie d'un** bateau.
+Python 3.10 ou plus récent.
 
-Pour chaque mot, le programme rassemble ces informations dans une sorte de **fiche
-d'identité** (on parle de « signature ») :
-
-- **ce qu'est le mot** : un tabouret est un meuble, un objet ;
-- **sa catégorie générale** : objet concret, lieu, personne, chose abstraite ;
-- **les rôles qu'il joue souvent** : « Toulouse » est souvent un lieu, « boulanger » est souvent un auteur ;
-- **les liens directs entre A et B** : JeuxDeMots sait parfois déjà que la coque fait partie du bateau ;
-- **la petite grammaire autour** : « photo **d'une** famille » n'a pas le même sens que « photo **de** famille ».
-
-## Comment le programme apprend
-
-1. **On crée des exemples.** Avec des IA génératives, nous avons écrit 2164 expressions
-   « A de B », puis nous les avons vérifiées une par une. Chacune est rangée avec sa
-   relation (entre 133 et 154 exemples par relation).
-2. **On construit les fiches d'identité** de tous les mots, avec JeuxDeMots.
-3. **Le programme apprend** sur une partie des exemples (1352). Il découvre seul quelles
-   informations comptent. Par exemple, quand B est une ville et qu'il n'y a pas d'article,
-   c'est souvent une origine.
-4. **On le teste** sur les 812 autres exemples, qu'il n'a jamais vus, et on compte ses bonnes
-   réponses.
-
-## Comment ça marche, en détail
-
-**Les traits.** Chaque expression devient un vecteur d'environ 150 traits non nuls, tous calculés
-avec l'API JeuxDeMots. Les familles H, SST, TRT et DEF sont celles de l'article.
-
-| Famille | Ce qu'elle décrit | Relation JeuxDeMots utilisée |
-|---|---|---|
-| H | les 40 hyperonymes les plus forts (« tabouret » → meuble, siège) | `r_isa` |
-| SST | la catégorie générale (`_INFO-SEM-PLACE`, `_INFO-SEM-THING-CONCRETE`…) | `r_infopot` |
-| TRT | combien de fois le mot participe à chaque type de relation (lieu, partie, agent, matière…) | 36 types de relations |
-| POS | catégorie, genre, nombre, et le lemme pour un pluriel (« chevaux » → « cheval ») | `r_pos`, `r_lemma` |
-| AB | les relations qui relient directement A et B (« coque » → `r_holo` → « bateau ») | toutes |
-| DEF | l'article devant B : présent ou non, défini ou non, nom propre ou non | — (tiré de l'expression) |
-
-Les poids de JeuxDeMots sont passés en log(1 + poids), et les relations de poids négatif sont
-ignorées. La famille AB n'est pas utilisée dans l'article : nous donnons donc les résultats
-avec et sans elle.
-
-**Le modèle.** Une régression logistique multinomiale (scikit-learn) apprend un poids pour
-chaque trait et chaque relation. Chaque bloc de traits (A, B, liens A→B, article) est
-normalisé séparément, pour qu'aucun ne domine parce qu'il a plus de traits. La force de la
-régularisation (C = 50) a été choisie en validation croisée : avec C = 3, le modèle restait trop
-prudent (0,902 contre 0,910). Pour comparer,
-nous avons aussi réimplémenté GRASP-it, l'algorithme à règles de l'article : chaque exemple
-devient une règle, les règles proches fusionnent, et une expression reçoit la relation de la
-règle la plus proche (similarité cosinus).
-
-**La rapidité.** Les fiches d'identité sont calculées une fois et gardées en cache. Pour un mot
-inconnu, les requêtes JeuxDeMots partent en parallèle avec une limite de 0,8 seconde. La
-prédiction utilise un modèle allégé (numpy seul), qui se charge en 0,14 seconde.
-
-## Les résultats
-
-**Avec les mêmes informations que l'article, notre programme obtient un F1 de 0,885, contre 0,795
-pour l'article.** En ajoutant les liens directs entre A et B, il monte à 0,900 : il trouve la
-bonne relation pour 731 des 812 expressions de test (90 %).
-
-Le score F1 combine deux questions : quand le programme répond une relation, a-t-il raison
-(précision) ? Et retrouve-t-il tous les exemples de cette relation (rappel) ? 1 serait parfait.
-C'est la moyenne sur les 15 relations (F1 macro), comme dans l'article.
-
-### Vue d'ensemble
-
-| | Article (GRASP-it) | Nous, sans liens A→B | Nous, avec liens A→B |
-|---|---|---|---|
-| Précision | 80,3 % | 88,7 % | **90,1 %** |
-| Rappel | 79,8 % | 88,5 % | **90,1 %** |
-| **F1 macro** | 0,795 | 0,885 | **0,900** |
-| Exemples d'entraînement / de test | 750 / 450 | 1352 / 812 | 1352 / 812 |
-| Temps d'apprentissage | — | 6 s | 6 s |
-| Temps de réponse (mots connus) | 206 ms * | 4,5 ms | 4,5 ms |
-
-\* L'article mesure 92,78 s pour classer ses 450 exemples de test, soit environ 206 ms par expression.
-
-### Ce que chaque famille d'informations apporte
-
-On ajoute les familles une par une, comme dans les tableaux 2 et 4 de l'article (F1 macro sur
-le test) :
-
-| Informations utilisées | Article (GRASP-it) | Notre GRASP-it | **Notre programme** |
-|---|---|---|---|
-| H (hyperonymes) | 0,653 | 0,537 | **0,748** |
-| H + SST | 0,691 | 0,549 | **0,786** |
-| H + TRT | 0,767 | 0,612 | **0,846** |
-| H + TRT + SST | 0,772 | 0,653 | **0,861** |
-| H + TRT + SST + DEF | 0,795 | 0,658 | **0,874** |
-| + POS | — | — | **0,885** |
-| + liens A→B | — | — | **0,900** |
-| liens A→B seuls | — | — | 0,504 |
-
-- **Notre programme fait mieux que l'article à chaque ligne**, de 8 à 10 points.
-- **TRT est la famille la plus utile** (+10 points par rapport à H seul), comme dans l'article.
-- **L'article devant B (DEF) aide** : +1,3 point. C'est lui qui sépare « photo de famille »
-  (thème) de « photo d'une famille » (représentation).
-- **Les liens directs A→B n'apportent que 1,5 point**, et seuls ils ne font que 0,50. Le gain ne
-  vient donc pas du fait que JeuxDeMots « connaît déjà la réponse », mais de la façon
-  d'apprendre.
-- **Notre réimplémentation de GRASP-it** suit la même progression que l'article, mais avec des
-  scores plus bas. Notre corpus est différent, et l'article ne précise pas tous les détails de
-  l'algorithme. À données égales, la régression logistique gagne 22 points sur GRASP-it.
-
-### Stabilité
-
-Le découpage entraînement / test pourrait favoriser un modèle par hasard. Nous avons donc refait
-l'évaluation en validation croisée sur les 2164 exemples (5 découpages différents) :
-F1 = **0,904 ± 0,015** sans liens A→B, et **0,914 ± 0,016** avec. Les résultats sur le test fixe
-sont confirmés.
-
-### Relation par relation, comparé à l'article
-
-F1 de notre programme sans liens A→B (mêmes informations que l'article), face au tableau 4 de
-l'article :
-
-| Relation | Article | Nous | Écart |
-|---|---|---|---|
-| Caractéristique | 0,59 | **0,97** | +0,38 |
-| Conséquence | 0,69 | **0,92** | +0,23 |
-| Qui subit l'action (patient) | 0,71 | **0,86** | +0,15 |
-| Possession | 0,69 | **0,85** | +0,16 |
-| Représentation | 0,82 | **0,93** | +0,11 |
-| Matière | 0,83 | **0,93** | +0,10 |
-| Auteur / créateur | 0,77 | **0,86** | +0,09 |
-| Instrument | 0,84 | **0,91** | +0,07 |
-| Lieu | 0,80 | **0,85** | +0,05 |
-| Qui fait l'action (agent) | 0,79 | **0,84** | +0,05 |
-| Thème (topic) | 0,77 | **0,81** | +0,04 |
-| Lien social | 0,92 | **0,94** | +0,02 |
-| Quantité | 0,84 | **0,85** | +0,01 |
-| Origine | **0,95** | 0,91 | −0,04 |
-| Partie d'un tout | **0,90** | 0,85 | −0,05 |
-| **Moyenne** | 0,795 | **0,885** | +0,09 |
-
-- **13 relations sur 15 progressent.** Le plus grand gain porte sur la caractéristique,
-  la relation la plus faible de l'article (0,59 → 0,97) : les types sémantiques SST signalent
-  bien les mots abstraits comme « sagesse » ou « cruauté ».
-- **Origine et partie d'un tout restent un peu en dessous** de l'article.
-- **Les liens A→B aident surtout la partie d'un tout** (0,85 → 0,92, grâce à `r_holo` dans
-  JeuxDeMots) et l'auteur (0,86 → 0,95). Ils font en revanche un peu baisser le lien social
-  (0,94 → 0,90) et la conséquence (0,92 → 0,90), d'où un gain total modeste.
-
-### Les erreurs les plus fréquentes
-
-Sur les 81 erreurs du programme avec liens A→B :
-
-| Attendu → prédit | Nombre | Exemples |
-|---|---|---|
-| agent → patient | 7 | jugement du tribunal, croissance des plantes |
-| instrument → thème | 4 | tenue de travail, salle d'opération |
-| quantité → matière | 4 | pelote de laine, cuillère de sirop |
-| origine → lieu | 3 | bœuf de Kobe, cigares de La Havane |
-| thème → instrument | 3 | rayon de bricolage, permis de chasse |
-
-Les erreurs se font entre relations proches par le sens :
-- **Agent et patient** se distinguent par le rôle de B dans l'action, pas par ce qu'est B :
-  dans « dressage du chiot », le chiot subit l'action.
-- **Lieu et origine** ont les mêmes B (des lieux) : seule la nature de A les sépare.
-- **Quantité et matière** se ressemblent quand A est un contenant ou une forme (« pelote de
-  laine ») : la laine est à la fois ce qui est compté et ce dont la pelote est faite.
-- **Certains exemples sont ambigus**, ou annotés de façon inégale dans le corpus : « permis de
-  chasse » est annoté thème, mais « permis de conduire » instrument.
-
-## Exemple
-
-```
-> photo d'une famille
-photo d'une famille  =>  r_depict (Dépiction, 100%)
-      +2.12  AB|r_depict      ← JeuxDeMots sait qu'une photo peut représenter une famille
-      +2.06  DEF|NoDef        ← « une » : on parle d'une famille précise
-
-> photo de famille
-photo de famille  =>  r_topic (Topic, 97%)
+```bash
+pip install -r requirements.txt
+python -X utf8 -m pytest -q          # 59 tests unitaires
 ```
 
-Le programme peut aussi **expliquer sa réponse** en montrant les indices qui l'ont décidé
-(les commentaires après « ← » sont ajoutés ici pour la lecture).
-Quand il hésite, il propose deux relations, par exemple « lieu OU origine ».
+Les traits de tout le corpus sont fournis (`data/features/`). Le cache des réponses de
+JeuxDeMots (`cache/`, environ 1,2 Go) n'est pas dans le dépôt. Il ne sert que dans deux cas :
+- recalculer les traits (`make features`, environ 40 min) ;
+- prédire des mots jamais vus, par des requêtes à l'API JeuxDeMots limitées à 0,8 s par
+  expression.
+
+## Reproduire les résultats
+
+Une seule commande relance toutes les expériences et réécrit les rapports :
+
+```bash
+make run                              # ou : python -X utf8 -m adeb.run
+```
+
+| Sortie | Contenu | Durée |
+|---|---|---|
+| [reports/socle.md](reports/socle.md) | expériences 1 à 3 de l'article, sensibilité à l'ordre et au seuil | ≈ 8 min |
+| [reports/variantes.md](reports/variantes.md) | variantes comparées au socle, front de Pareto | ≈ 13 min |
+
+Les graines sont fixées et les configurations versionnées dans [configs/](configs/). Les mêmes
+chiffres reviennent à chaque exécution ; seuls les temps varient.
+
+## Essayer le programme
+
+```bash
+python -X utf8 -m adeb.predict "tabouret de bois" "photo d'une famille"
+python -X utf8 -m adeb.predict "roue de la charrette" --grasp --explain 4
+python -X utf8 -m adeb.predict -i                       # mode interactif
+```
+
+Avec `--grasp --explain`, le programme montre trois choses :
+- **la règle utilisée**, et combien d'exemples elle regroupe ;
+- la relation choisie ;
+- **les symboles communs qui ont le plus pesé**, côté A et côté B.
+
+```
+roue de la charrette  =>  r_own-1 (Possession, score 59%)
+    autres : r_holo 58%, r_product_of 58%
+    règle n° 7 : 147 exemple(s) fusionné(s), w = 146
+      +0.06  A|in:r_has_part
+      +0.03  B|isa:personne        ← JeuxDeMots range aussi « charrette » parmi les personnes
+```
+
+Cette réponse est fausse : la bonne relation (partie d'un tout) arrive deuxième, à un point
+près. Elle illustre deux faiblesses analysées plus bas : les règles trop générales, et la
+polysémie dans la base.
+
+## Le test caché (soutenance)
+
+La configuration est **figée** dans [configs/final.json](configs/final.json) et les modèles
+correspondants sont dans `models/`. Le jour de la soutenance :
+
+```bash
+python -X utf8 -m adeb.hidden_test test.tsv --ambigus ambigus.tsv               # modèle final
+python -X utf8 -m adeb.hidden_test test.tsv --ambigus ambigus.tsv --model grasp  # socle réglé
+```
+
+Le script affiche quatre mesures :
+- le **F1 macro** ;
+- le **F1 multi-label top-2** sur les cas ambigus : une réponse est juste si l'une des deux
+  relations les plus probables est admissible ;
+- le **temps moyen par expression** ;
+- la **taille du modèle**.
+
+Format du fichier : une expression par ligne, puis la ou les relations, séparées par des
+tabulations. Les relations s'écrivent en nom complet (`r_holo`) ou en abréviation de l'article
+(`H`).
+
+Deux fichiers d'exemple permettent de répéter : [data/exemple_test_cache.tsv](data/exemple_test_cache.tsv)
+et [data/exemple_ambigus.tsv](data/exemple_ambigus.tsv).
+
+Pour refaire le choix de la configuration (en validation croisée) et réentraîner :
+`python -X utf8 -m adeb.train --select`.
+
+## Organisation du code
+
+| Fichier | Rôle |
+|---|---|
+| [adeb/kb.py](adeb/kb.py) | interface `KnowledgeBase` (`exists`, `neighbors`, `hypernyms`, `incoming_rel_types`, `sem_types`) ; JeuxDeMots par l'API avec cache SQLite, ou fichier JSON au format `mini_kb.json` |
+| [adeb/preprocess.py](adeb/preprocess.py) | découpage A / B, prépositions multiples, déterminant et définitude |
+| [adeb/signature.py](adeb/signature.py) | signatures des termes (blocs H, SST, TRT, POS) et traits de la paire (DEF, AB) |
+| [adeb/similarity.py](adeb/similarity.py) | cosinus, Jaccard, Dice sur vecteurs creux ; contribution de chaque symbole |
+| [adeb/learn.py](adeb/learn.py) | règles GRASP-it, fusion gloutonne paramétrable, élagage (Trim) |
+| [adeb/classify.py](adeb/classify.py) | classification par la meilleure règle, `classify(..., explain=True)` |
+| [adeb/models.py](adeb/models.py) | régression logistique (variante A7) |
+| [adeb/data.py](adeb/data.py), [adeb/evaluate.py](adeb/evaluate.py) | découpages stratifiés ; F1 macro, bootstrap, McNemar, validation croisée |
+| [adeb/experiments.py](adeb/experiments.py), [adeb/variants.py](adeb/variants.py), [adeb/run.py](adeb/run.py) | expériences, variantes, commande unique |
+| [adeb/train.py](adeb/train.py), [adeb/predict.py](adeb/predict.py), [adeb/hidden_test.py](adeb/hidden_test.py) | configuration figée, prédiction, test caché |
+| [tests/](tests/) | tests unitaires (segmentation, KB, signatures, cosinus, fusion, métriques) |
+| [data/corpus/](data/corpus/) | les 2164 exemples, un fichier par relation |
+
+## Les données
+
+Le corpus contient **2164 expressions**, générées avec des IA génératives puis vérifiées une à
+une : entre 133 et 154 par relation, sans doublon.
+
+Pour suivre le protocole de l'article, chaque expérience tire **50 exemples d'entraînement et
+30 de test par relation**, soit 750 et 450. On répète ce tirage avec **5 graines** différentes.
+
+**Aucune fuite du test.**
+- Le test d'un découpage ne sert qu'à la mesure finale.
+- Tous les réglages (critère de fusion, normalisation, seuil, Trim, régularisation C) sont
+  choisis par validation croisée à 5 plis, **sur l'entraînement seul**.
+- Les signatures ne dépendent que de JeuxDeMots, jamais des étiquettes.
+
+## Résultats du socle (expériences 1 à 3)
+
+Moyenne ± écart-type sur les 5 découpages. Les détails sont dans [reports/socle.md](reports/socle.md).
+
+| Traits | Notre GRASP-it (F1) | Article |
+|---|---|---|
+| H (hyperonymes) | 0,495 ± 0,017 | 0,653 |
+| H + SST | 0,527 ± 0,019 | 0,691 |
+| H + TRT | 0,574 ± 0,016 | 0,767 |
+| H + TRT + SST | 0,614 ± 0,014 | 0,772 |
+| H + TRT + SST + DEF | 0,619 ± 0,010 | 0,795 |
+
+- **Les tendances de l'article sont retrouvées.** Chaque famille ajoutée améliore le score de
+  façon significative (McNemar, p < 0,01 à chaque étape), et **TRT apporte plus que SST**,
+  comme dans l'article.
+- **DEF n'apporte qu'un demi-point.**
+  - Ce sont deux symboles ajoutés à une signature d'environ 130 symboles : ils pèsent très peu
+    dans le cosinus.
+  - L'article observe une dégradation d'Agent et de Patient avec DEF. Chez nous, ces deux types
+    ne bougent pas (+0,005 et +0,004).
+- **Trim (expérience 3) :**
+  - 0,644 ± 0,009 avec 343 règles, contre 0,619 avec 1157 règles ;
+  - le temps de classification baisse aussi : 0,30 ms contre 0,48 ms par exemple ;
+  - l'article trouvait un F1 un peu plus bas avec Trim ; chez nous, il est plus haut.
+- **Ordre des exemples :** la fusion est gloutonne, donc l'ordre compte. Sur un même découpage,
+  5 ordres différents font varier le F1 de 1 à 4 points.
+- **Seuil de fusion :** 0,5 n'est pas optimal sur nos données. En validation croisée, on obtient
+  environ 0,65 avec un seuil de 0,2 à 0,4, contre 0,61 à 0,5 et 0,56 à 0,6.
+
+**Pourquoi nos chiffres sont plus bas que ceux de l'article.**
+- *Le corpus est différent.* Le nôtre est généré par IA, avec des formulations variées pour
+  chaque relation. Celui de l'article n'est pas public.
+- *L'article ne précise pas tout* : poids des hyperonymes, profondeur, normalisation des
+  comptes TRT, ordre de fusion, départage des règles. Chaque point a été fixé par nous et
+  documenté (voir « Nos choix »).
+- *JeuxDeMots a évolué depuis 2024.* Les termes ont plus de relations, donc des signatures plus
+  grandes et plus « bruitées ». Une signature de 130 symboles ressemble un peu à toutes les
+  autres.
+
+## Variantes comparées au socle
+
+Même protocole : mêmes 5 découpages, mêmes métriques, réglages en validation croisée sur
+l'entraînement. Les détails sont dans [reports/variantes.md](reports/variantes.md).
+
+| Variante | Hypothèse | F1 | Corrigées / nouvelles erreurs (p) |
+|---|---|---|---|
+| Socle | GRASP-it tel que dans l'article (seuil 0,5, sans Trim) | 0,619 ± 0,010 | — |
+| Seuil + Trim réglés | le seuil 0,5 n'est pas adapté à nos signatures | 0,727 ± 0,019 | +404 / −169 (p < 10⁻²¹) |
+| **A7 : régression logistique** (niveau ambitieux) | un poids par symbole et par relation vaut mieux que des règles par cosinus | **0,842 ± 0,014** | +567 / −69 (p < 10⁻⁸⁵) |
+| A7 + POS (nouveaux traits) | genre et nombre aident certaines relations | 0,847 ± 0,017 | +579 / −69 |
+| A7 + AB | les relations JeuxDeMots entre A et B aident… | 0,872 ± 0,012 | **exclue : circulaire** |
+| D1 : plus de données | ≈ 114 exemples par relation au lieu de 50 | 0,744 (GRASP-it) / 0,875 (A7) | +449 / −180 et +635 / −64 |
+
+La dernière colonne compare chaque variante au socle par un test de McNemar, sur les 2250
+prédictions des 5 découpages. « +404 / −169 » signifie que la variante corrige 404 erreurs du
+socle et en commet 169 nouvelles.
+
+**Ce qu'on en retient.**
+- **GRASP-it réglé devient un classifieur par prototypes.**
+  - Avec un seuil de 0,2 et Trim (choisis sur les 5 découpages), presque tout fusionne.
+  - Il reste **15 ou 16 règles, une par relation**, chacune étant la somme des signatures de
+    ses exemples. Un seuil plus bas (0 ou 0,1) donne le même résultat.
+  - Sur nos données, les règles fines de l'article font donc moins bien qu'un « exemple moyen »
+    par relation.
+- **La régression logistique gagne 22 points avec exactement les mêmes informations.**
+  - Elle apprend qu'un symbole compte pour une relation et pas pour une autre. Le cosinus, lui,
+    donne la même importance à tous les symboles communs.
+  - Elle gagne sur chacune des 15 relations, surtout partie d'un tout (+0,39), représentation
+    (+0,38) et quantité (+0,34).
+- **Les traits AB sont un piège.**
+  - La relation à prédire est elle-même une relation de JeuxDeMots. Si la base contient déjà
+    « coque → `r_holo` → bateau », le trait donne la réponse.
+  - Le gain mesuré (+3 points) ne dit donc rien de la capacité à généraliser. Ces traits sont
+    exclus de la configuration finale.
+- **Plus de données aide les deux modèles.** Mais GRASP-it réglé plafonne (0,744) : un
+  prototype par relation ne profite pas beaucoup d'exemples supplémentaires.
+- **Front de Pareto** (F1 contre temps) : GRASP-it réglé est le plus rapide (0,25 ms par
+  exemple), la régression logistique est la plus juste (0,34 ms). Les deux restent très loin de
+  la limite d'une seconde.
+
+**Résultats négatifs de l'exploration.** Ces essais ont été faits avant le protocole actuel, en
+validation croisée sur tout le corpus avec la régression logistique ; leurs chiffres sont donc
+seulement indicatifs. Aucun n'a été gardé :
+- **IDF sur les symboles (B4)** : 0,866 à 0,874, contre 0,885 sans. Les symboles rares ne sont
+  pas plus informatifs ici.
+- **Hyperonymes à deux pas** : +0,7 point sans AB, aucun gain avec AB, pour un calcul bien plus
+  long.
+- **Croisements A × B (B10)** : 0,896 à 0,900, pas mieux que sans.
+
+## La configuration finale (figée)
+
+[configs/final.json](configs/final.json) : **régression logistique, traits H + TRT + SST + DEF +
+POS, C = 100**, apprise sur les 2164 exemples.
+- Le choix a été fait en validation croisée (5 plis × 2 répétitions) sur tout le corpus.
+- Le meilleur score (F1 0,898) est obtenu pour C = 100, la plus grande valeur testée. Sans POS,
+  on obtient 0,893.
+
+Le GRASP-it réglé (16 règles, critère « moyenne », normalisation, seuil 0,2, Trim) est aussi
+sauvegardé, pour les explications par règles et la comparaison. Pour les cas ambigus, le
+système donne ses **deux relations les plus probables**.
+
+| Modèle | Taille | Chargement | Temps par expression |
+|---|---|---|---|
+| Régression logistique | 443 400 coefficients, 2,6 Mo | 0,13 s | < 10 ms (mots en cache, dont < 1 ms de calcul du modèle) ; 0,1 à 0,8 s (mots nouveaux, requêtes JeuxDeMots) |
+| GRASP-it réglé | 16 règles, 2,6 Mo | 0,4 s | < 10 ms (mots en cache) |
+
+## Nos choix [Choix]
+
+Les points que l'article laisse ouverts, et ce que nous avons fait :
+
+| Point | Choix | Raison |
+|---|---|---|
+| Prépositions multiples | première coupure dont A et B existent dans JeuxDeMots, sinon la première | « lunettes de soleil \| marque » ; testé sur 10 cas pièges |
+| Article capitalisé | « La Havane » reste entier dans B | c'est un nom propre, pas un déterminant |
+| Nom propre sans article | compté défini | « tableau de Chagall » désigne une personne précise |
+| Hyperonymes | les 40 plus forts, poids log(1 + w) | assez pour couvrir le sens, pas trop pour le bruit |
+| Terme dans sa signature | oui (`lex:terme`) | une règle apprise sur « véhicule » reste reliée à ses hyponymes |
+| Pluriel | on ajoute la signature du lemme | « films » hérite de « film » (cosinus 0,92) |
+| Poids négatifs, raffinements | ignorés ; « lieu>134218 » devient « lieu » | relations fausses ; sens trop fins pour 50 exemples |
+| Union de signatures | somme des vecteurs | un symbole partagé par beaucoup d'exemples pèse plus |
+| Fusionnable | critère réglé en CV, parmi trois : les deux cosinus > seuil ; leur moyenne > seuil ; cosinus des signatures concaténées > seuil | l'article ne précise pas ; « moyenne » choisi 3 fois sur 5 |
+| Normalisation avant fusion | réglée en CV (choisie 5 fois sur 5) | un exemple aux poids forts ne doit pas dominer la règle |
+| Ordre de fusion | ordre du corpus, sensibilité mesurée sur 5 ordres | fusion gloutonne |
+| DEF | côté B, deux symboles (Det, Def) | la définitude porte sur B |
+| Structure de données | règles en dictionnaires, compilées en matrices creuses | lisible pour l'explication, rapide pour le calcul (mêmes scores, vérifié par un test) |
+
+## Analyse des erreurs
+
+Sur un découpage, la régression logistique se trompe 74 fois sur 450. **Dans 48 cas sur 74, la
+bonne relation arrive en deuxième position** : l'exactitude passe de 0,836 à 0,942 si l'on
+accepte les deux premières réponses. Beaucoup d'erreurs sont donc des hésitations entre
+relations voisines.
+
+| Confusion (socle, 5 découpages) | Nombre | Pourquoi |
+|---|---|---|
+| Possession ↔ auteur | 46 | « chaussures du cordonnier » : faites par lui, ou à lui ? |
+| Lieu ↔ origine | 43 | même B (un lieu) ; seule la nature de A les sépare |
+| Agent ↔ patient | 36 | « croissance des plantes », « dressage du chien » : tout dépend du rôle de B dans l'action |
+| Instrument ↔ thème | 33 | « crosse de hockey » |
+| Matière ↔ quantité | 33 | « pelote de laine » |
+
+D'autres erreurs viennent de la **base** : « charrette » rangée parmi les personnes, ou des mots
+très polysémiques dont la signature mélange tous les sens.
+
+L'exemple « richesse du royaume », cité dans l'article, est classé **lieu** par GRASP-it, parce
+que B est un lieu. La régression logistique le classe **caractérisation** : elle a appris à
+donner plus de poids au fait que A est abstrait.
 
 ## Les 15 relations
 
 | Relation | Exemple |
 |---|---|
-| Conséquence | dégâts de la tempête |
-| Caractéristique | sagesse du vieillard |
-| Matière | cuillère de bois |
-| Origine | vin de France |
-| Thème (topic) | film d'horreur |
-| Représentation | peinture d'un paysage |
-| Partie d'un tout | coque du bateau |
-| Lieu | tour de Pise |
-| Qui fait l'action (agent) | travail de l'ouvrier |
-| Qui subit l'action (patient) | travail du bois |
-| Instrument | clé de la porte |
-| Possession | fusil du soldat |
-| Quantité | brin d'herbe |
-| Lien social | mère de Lucie |
-| Auteur / créateur | portrait de Van Gogh |
+| Conséquence (`r_has_causatif`) | dégâts de la tempête |
+| Caractérisation (`r_has_property-1`) | sagesse du vieillard |
+| Matière (`r_objet>matière`) | cuillère de bois |
+| Origine (`r_lieu>origine`) | vin de France |
+| Thème (`r_topic`) | film d'horreur |
+| Représentation (`r_depict`) | peinture d'un paysage |
+| Partie d'un tout (`r_holo`) | coque du bateau |
+| Lieu (`r_lieu`) | tour de Pise |
+| Agent (`r_processus>agent`) | travail de l'ouvrier |
+| Patient (`r_processus>patient`) | travail du bois |
+| Instrument (`r_processus>instr-1`) | clé de la porte |
+| Possession (`r_own-1`) | fusil du soldat |
+| Quantité (`r_quantificateur`) | brin d'herbe |
+| Lien social (`r_social_tie`) | mère de Lucie |
+| Auteur / créateur (`r_product_of`) | portrait de Van Gogh |
 
-## Ses limites
+## Limites
 
-- **Les exemples ont été générés par IA.** Ils sont plus « propres » que de vraies phrases
-  tirées de textes, donc le score serait sans doute plus bas sur des textes réels.
-- **Certaines expressions ont deux sens possibles.** « Désert d'Algérie » est à la fois un lieu
-  et une partie de l'Algérie, mais chaque exemple n'a qu'une seule bonne réponse.
-- **Un mot a parfois plusieurs sens** (« coque » : de bateau, ou d'œuf). Le programme ne sait
-  pas toujours lequel est utilisé.
+- **Les exemples sont générés par IA.** Ils sont plus réguliers que des phrases réelles, et
+  produits par un modèle qui a pu voir des expressions semblables. Le score serait sans doute
+  plus bas sur des textes réels.
+- **Une seule bonne réponse par exemple**, alors que certaines expressions en admettent deux
+  (« portrait de Picasso » : représentation ou auteur). Le F1 top-2 du test caché en tient
+  compte.
+- **Les sens d'un mot sont mélangés** dans sa signature (union de tous les sens de JeuxDeMots).
+- **Les expressions figées** (« homme de paille ») sont hors du périmètre, comme dans l'article.
 
-## Essayer
-
-```bash
-pip install -r requirements.txt
-python -X utf8 src/predict.py "tabouret de bois" --explain
-python -X utf8 src/predict.py -i
-```
-
-La deuxième commande prédit une expression et explique la réponse. La troisième ouvre un mode
-où l'on tape les expressions une par une.
-
-## Pour aller plus loin
-
-| Dossier / fichier | Contenu |
-|---|---|
-| `data/corpus/` | les 2164 exemples, un fichier par relation (`A de B \| relation`) |
-| `src/predict.py` | le programme qui répond |
-| `src/features.py` | la construction des fiches d'identité à partir de JeuxDeMots |
-| `src/models.py`, `src/train.py` | l'apprentissage |
-| `src/evaluate.py` | le calcul des scores et la comparaison avec l'article |
-| `src/corpus.py`, `src/build_features.py` | la vérification des exemples et la préparation des données |
-
-Le dossier `cache/` (environ 1,2 Go de réponses de JeuxDeMots) n'est pas dans le dépôt.
-`python -X utf8 src/build_features.py` le reconstruit en 40 minutes environ.
+Les réponses aux questions guides du TP sont dans [CARNET.md](CARNET.md), la répartition du
+travail dans [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
 ## Référence
 
