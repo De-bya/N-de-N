@@ -1,0 +1,14 @@
+{
+  "name": "socle",
+  "description": "Reproduction des expériences 1 à 3 de l'article (GRASP-it), protocole 50 / 30 par type",
+  "seeds": [0, 1, 2, 3, 4],
+  "n_train": 50,
+  "n_test": 30,
+  "threshold": 0.5,
+  "tune": {"criterion": ["both", "mean", "concat"], "normalize": [false, true]},
+  "cv_folds": 5,
+  "bootstrap": 1000,
+  "order_seeds": [0, 1, 2, 3, 4],
+  "thresholds": [0.2, 0.3, 0.4, 0.5, 0.6, 0.7],
+  "experiments": ["exp1", "exp2", "exp3", "sensitivity"]
+}
