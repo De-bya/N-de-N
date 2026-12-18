@@ -89,10 +89,10 @@ Cette réponse est fausse : la bonne relation (partie d'un tout) arrive deuxièm
 près. Elle illustre deux faiblesses analysées plus bas : les règles trop générales, et la
 polysémie dans la base.
 
-## Le test caché (soutenance)
+## Le test caché 
 
 La configuration est **figée** dans [configs/final.json](configs/final.json) et les modèles
-correspondants sont dans `models/`. Le jour de la soutenance :
+correspondants sont dans `models/`. 
 
 ```bash
 python -X utf8 -m adeb.hidden_test test.tsv --ambigus ambigus.tsv               # modèle final
