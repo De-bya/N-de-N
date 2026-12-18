@@ -39,7 +39,7 @@ Python 3.10 ou plus récent.
 
 ```bash
 pip install -r requirements.txt
-python -X utf8 -m pytest -q          # 59 tests unitaires
+python -X utf8 -m pytest -q          # 61 tests unitaires
 ```
 
 Les traits de tout le corpus sont fournis (`data/features/`). Le cache des réponses de
@@ -89,6 +89,17 @@ Cette réponse est fausse : la bonne relation (partie d'un tout) arrive deuxièm
 près. Elle illustre deux faiblesses analysées plus bas : les règles trop générales, et la
 polysémie dans la base.
 
+**Sans JeuxDeMots ni réseau**, sur les fichiers de départ du TP (mini-KB jouet et corpus
+d'exemple, dans [data/starter/](data/starter/)) :
+
+```bash
+python -X utf8 -m adeb.demo_starter   # ou : make demo
+```
+
+Comme dans le squelette de l'enseignant, seuls les 8 exemples dont A et B existent dans la
+mini-KB sont utilisables. L'exactitude en leave-one-out est de 0,88 (H), 0,88 (H+TRT+SST) et
+1,00 (+DEF). La démo affiche aussi l'explication de « désert d'Algérie ».
+
 ## Le test caché 
 
 La configuration est **figée** dans [configs/final.json](configs/final.json) et les modèles
@@ -132,6 +143,7 @@ Pour refaire le choix de la configuration (en validation croisée) et réentraî
 | [adeb/train.py](adeb/train.py), [adeb/predict.py](adeb/predict.py), [adeb/hidden_test.py](adeb/hidden_test.py) | configuration figée, prédiction, test caché |
 | [tests/](tests/) | tests unitaires (segmentation, KB, signatures, cosinus, fusion, métriques) |
 | [data/corpus/](data/corpus/) | les 2164 exemples, un fichier par relation |
+| [data/starter/](data/starter/), [adeb/demo_starter.py](adeb/demo_starter.py) | fichiers de départ du TP (mini-KB, corpus d'exemple) et démo sans réseau |
 
 ## Les données
 
