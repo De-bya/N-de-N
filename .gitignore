@@ -20,3 +20,6 @@ perso/
 
 # Tests
 .pytest_cache/
+
+# Sorties de répétition du test caché
+reports/hidden_*.tsv

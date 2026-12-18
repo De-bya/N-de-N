@@ -1,0 +1,14 @@
+# Exemple de fichier au format du test caché (formes absentes du corpus d'apprentissage).
+# Colonnes : forme « A de B » <TAB> relation (nom complet ou abréviation de l'article).
+# Ce n'est PAS le test de l'enseignant : il sert à répéter la commande avant la soutenance.
+maison de briques	M
+mur de pierre	M
+dent du requin	H
+roue de la charrette	H
+voiture du médecin	Po
+tableau de Monet	AC
+poème de Rimbaud	AC
+gare de Lyon	L
+oncle de Marie	LS
+morsure du chien	A
+construction du pont	P

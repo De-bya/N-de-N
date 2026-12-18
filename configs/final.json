@@ -1,0 +1,42 @@
+{
+  "name": "final",
+  "description": "Configuration figée pour le test caché (choisie en CV, jamais sur un test)",
+  "date": "2026-12-18",
+  "model": {
+    "type": "A7 régression logistique",
+    "groups": [
+      "H",
+      "TRT",
+      "SST",
+      "DEF",
+      "POS"
+    ],
+    "C": 100,
+    "cv_f1": 0.8984
+  },
+  "cv_scores": {
+    "H+TRT+SST+DEF C=3": 0.8841,
+    "H+TRT+SST+DEF C=10": 0.8897,
+    "H+TRT+SST+DEF C=30": 0.8922,
+    "H+TRT+SST+DEF C=100": 0.8934,
+    "H+TRT+SST+DEF+POS C=3": 0.8867,
+    "H+TRT+SST+DEF+POS C=10": 0.8948,
+    "H+TRT+SST+DEF+POS C=30": 0.8973,
+    "H+TRT+SST+DEF+POS C=100": 0.8984
+  },
+  "grasp": {
+    "criterion": "mean",
+    "normalize": true,
+    "threshold": 0.2,
+    "trim": true,
+    "groups": [
+      "H",
+      "TRT",
+      "SST",
+      "DEF"
+    ],
+    "votes": "3 découpages sur 5"
+  },
+  "multilabel": "top-2 : les deux relations les plus probables",
+  "excluded": "AB (circularité : la relation à prédire est une relation JDM)"
+}
