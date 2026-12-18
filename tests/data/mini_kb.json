@@ -1,0 +1,36 @@
+{
+  "relations": [
+    ["vélo", "r_isa", "véhicule", 80],
+    ["vélo", "r_isa", "deux-roues", 60],
+    ["véhicule", "r_isa", "objet", 50],
+    ["vélos", "r_lemma", "vélo", 50],
+    ["vélos", "r_pos", "Nom:Pl", 40],
+    ["vélo", "r_pos", "Nom:Mas+SG", 40],
+    ["vélo", "r_pos", "Nom:Mas", 40],
+    ["roue", "r_holo", "vélo", 70],
+    ["selle", "r_holo", "vélo", 60],
+    ["cycliste", "r_own", "vélo", 30],
+    ["vélo", "r_has_part", "roue", 70],
+    ["vélo", "r_isa", "faux-ami", -20],
+    ["désert", "r_isa", "lieu", 50],
+    ["désert", "r_isa", "étendue>12345", 30],
+    ["Algérie", "r_isa", "pays", 80],
+    ["pays", "r_isa", "lieu", 60],
+    ["lunettes de soleil", "r_isa", "lunettes", 50],
+    ["fruits de mer", "r_isa", "aliment", 50],
+    ["chef de gare", "r_isa", "employé", 50],
+    ["restaurant", "r_isa", "commerce", 50],
+    ["marque", "r_isa", "nom", 30],
+    ["Lyon", "r_isa", "ville", 80]
+  ],
+  "sem_types": {
+    "vélo": ["_INFO-SEM-THING-ARTEFACT"],
+    "désert": ["_INFO-SEM-PLACE"],
+    "Algérie": ["_INFO-SEM-PLACE-HUMAN"],
+    "lunettes": ["_INFO-SEM-THING-ARTEFACT"],
+    "soleil": ["_INFO-SEM-THING-NATURAL"],
+    "fruits": ["_INFO-SEM-THING-NATURAL"],
+    "mer": ["_INFO-SEM-PLACE"],
+    "gare": ["_INFO-SEM-PLACE"]
+  }
+}

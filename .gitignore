@@ -17,3 +17,6 @@ Thumbs.db
 
 # Documents personnels (non partagés)
 perso/
+
+# Tests
+.pytest_cache/
