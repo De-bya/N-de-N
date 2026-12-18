@@ -1,127 +1,101 @@
-"""Entraînement et évaluation : GRASP-it (réimplémentation) et régression logistique,
-avec ablations des familles de traits, comparées aux résultats de l'article.
+"""Métriques et outils d'évaluation (02_systeme_attendu, §2.6 ; 6. Annexes, D).
 
-Usage : python -X utf8 -m adeb.evaluate
-Écrit reports/resultats.md.
+- macro_prf : précision, rappel, F1 par type et leur moyenne (macro), via la matrice de
+  confusion. Sur un test équilibré (30 par type), le rappel macro est égal à
+  l'exactitude : chaque rappel vaut VP_t / 30, leur moyenne vaut Σ VP_t / 450 (G31).
+- bootstrap_ci : intervalle de confiance à 95 % du F1 macro, en rééchantillonnant le
+  test avec remise (1000 fois).
+- mcnemar : test de McNemar entre deux systèmes évalués sur les mêmes exemples.
+- cross_val_score : F1 macro moyen en validation croisée stratifiée, sur les données
+  qu'on lui donne (toujours l'entraînement seul : c'est ce qui sert aux réglages).
 """
-import json
-import time
-from collections import Counter
-from pathlib import Path
+import math
+import random
+from collections import defaultdict
 
 import numpy as np
-from sklearn.metrics import classification_report, confusion_matrix, precision_recall_fscore_support
-from sklearn.model_selection import StratifiedKFold
-
-from .models import GraspIt, LinearModel, select
-
-ROOT = Path(__file__).resolve().parent.parent
-FEAT_DIR = ROOT / "data" / "features"
-REPORT = ROOT / "reports" / "resultats.md"
-
-SHORT = {
-    "r_has_causatif": "Co", "r_has_property-1": "Ca", "r_objet>matière": "M", "r_lieu>origine": "O",
-    "r_topic": "T", "r_depict": "D", "r_holo": "H", "r_lieu": "L", "r_processus>agent": "A",
-    "r_processus>patient": "P", "r_processus>instr-1": "I", "r_own-1": "Po",
-    "r_quantificateur": "Q", "r_social_tie": "LS", "r_product_of": "AC",
-}
 
 
-def load(name):
-    rows = [json.loads(line) for line in open(FEAT_DIR / f"{name}.jsonl", encoding="utf-8")]
-    return [r["phrase"] for r in rows], [r["features"] for r in rows], [r["relation"] for r in rows]
+def confusion(y_true, y_pred, labels) -> np.ndarray:
+    """Matrice de confusion (lignes = attendu, colonnes = prédit)."""
+    pos = {c: i for i, c in enumerate(labels)}
+    k = len(labels)
+    t = np.array([pos[c] for c in y_true])
+    p = np.array([pos[c] for c in y_pred])
+    return np.bincount(t * k + p, minlength=k * k).reshape(k, k)
 
 
-def macro(y_true, y_pred):
-    p, r, f, _ = precision_recall_fscore_support(y_true, y_pred, average="macro", zero_division=0)
-    return 100 * p, 100 * r, f
+def prf_from_confusion(cm: np.ndarray):
+    """(P, R, F1) par type, à partir de la matrice de confusion ; 0 si non défini."""
+    tp = np.diag(cm).astype(float)
+    pred, true = cm.sum(axis=0), cm.sum(axis=1)
+    p = np.divide(tp, pred, out=np.zeros_like(tp), where=pred > 0)
+    r = np.divide(tp, true, out=np.zeros_like(tp), where=true > 0)
+    f = np.divide(2 * p * r, p + r, out=np.zeros_like(tp), where=(p + r) > 0)
+    return p, r, f
 
 
-def run(model, groups, Xtr, ytr, Xte, yte):
-    t0 = time.time()
-    model.fit([select(x, groups) for x in Xtr], ytr)
-    t_fit = time.time() - t0
-    Xs = [select(x, groups) for x in Xte]
-    t0 = time.time()
-    pred = model.predict(Xs)
-    t_pred = (time.time() - t0) / len(Xte)
-    return pred, t_fit, t_pred
+def macro_prf(y_true, y_pred, labels) -> dict:
+    p, r, f = prf_from_confusion(confusion(y_true, y_pred, labels))
+    return {"P": float(p.mean()), "R": float(r.mean()), "F1": float(f.mean()),
+            "per_class": dict(zip(labels, map(float, f)))}
 
 
-def cross_val(make_model, groups, X, y, k=5):
-    """F1 macro moyen en validation croisée sur tout le corpus (plus stable que 1 split)."""
-    y = np.asarray(y)
-    f1s = []
-    for tr, te in StratifiedKFold(k, shuffle=True, random_state=0).split(X, y):
-        m = make_model().fit([select(X[i], groups) for i in tr], y[tr])
-        f1s.append(macro(y[te], m.predict([select(X[i], groups) for i in te]))[2])
-    return float(np.mean(f1s)), float(np.std(f1s))
+def bootstrap_ci(y_true, y_pred, labels, n: int = 1000, seed: int = 0, level: float = 0.95):
+    """IC du F1 macro par bootstrap (rééchantillonnage du test avec remise)."""
+    pos = {c: i for i, c in enumerate(labels)}
+    k = len(labels)
+    t = np.array([pos[c] for c in y_true])
+    p = np.array([pos[c] for c in y_pred])
+    rng = np.random.default_rng(seed)
+    scores = np.empty(n)
+    for b in range(n):
+        s = rng.integers(0, len(t), len(t))
+        cm = np.bincount(t[s] * k + p[s], minlength=k * k).reshape(k, k)
+        scores[b] = prf_from_confusion(cm)[2].mean()
+    a = (1 - level) / 2
+    return float(np.quantile(scores, a)), float(np.quantile(scores, 1 - a))
 
 
-def main():
-    _, Xtr, ytr = load("train")
-    ph_te, Xte, yte = load("test")
-    lines = ["# Résultats — étape 3", "",
-             f"Train : {len(ytr)} formes, test : {len(yte)} formes, 15 relations.", ""]
-
-    # ---- 1. GRASP-it, mêmes configurations que l'article (Tableaux 2, 4, 5) ----
-    lines += ["## GRASP-it (réimplémentation)", "",
-              "| Configuration | P (%) | R (%) | F1 | #règles | apprentissage | inférence / forme | article F1 |",
-              "|---|---|---|---|---|---|---|---|"]
-    paper = {"H": "0,653", "H+SST": "0,691", "H+TRT": "0,767", "H+TRT+SST": "0,772",
-             "H+TRT+SST+DEF": "0,795", "H+TRT+SST+DEF (trim)": "0,77"}
-    configs = [("H", {"H"}), ("H+SST", {"H", "SST"}), ("H+TRT", {"H", "TRT"}),
-               ("H+TRT+SST", {"H", "TRT", "SST"}), ("H+TRT+SST+DEF", {"H", "TRT", "SST", "DEF"})]
-    for name, groups in configs + [("H+TRT+SST+DEF (trim)", {"H", "TRT", "SST", "DEF"})]:
-        m = GraspIt(trim="trim" in name)
-        pred, t_fit, t_pred = run(m, groups, Xtr, ytr, Xte, yte)
-        p, r, f = macro(yte, pred)
-        lines.append(f"| {name} | {p:.1f} | {r:.1f} | {f:.3f} | {m.n_rules} | {t_fit:.1f} s "
-                     f"| {1000 * t_pred:.2f} ms | {paper[name]} |")
-        print(name, f"F1={f:.3f}", flush=True)
-
-    # ---- 2. Régression logistique, ablations ----
-    lines += ["", "## Régression logistique sur le pseudo-embedding", "",
-              "F1 test = split fixe ; F1 CV = validation croisée à 5 plis sur tout le corpus.", "",
-              "| Traits | P (%) | R (%) | F1 test | F1 CV (± écart-type) | apprentissage | inférence / forme |",
-              "|---|---|---|---|---|---|---|"]
-    X_all, y_all = Xtr + Xte, ytr + yte
-    lr_configs = configs + [("H+TRT+SST+DEF+POS", {"H", "TRT", "SST", "DEF", "POS"}),
-                            ("H+TRT+SST+DEF+POS+AB", {"H", "TRT", "SST", "DEF", "POS", "AB"}),
-                            ("AB seul", {"AB"})]
-    best = None
-    for name, groups in lr_configs:
-        m = LinearModel()
-        pred, t_fit, t_pred = run(m, groups, Xtr, ytr, Xte, yte)
-        p, r, f = macro(yte, pred)
-        cv, sd = cross_val(LinearModel, groups, X_all, y_all)
-        lines.append(f"| {name} | {p:.1f} | {r:.1f} | {f:.3f} | {cv:.3f} ± {sd:.3f} "
-                     f"| {t_fit:.1f} s | {1000 * t_pred:.2f} ms |")
-        print("LR", name, f"F1={f:.3f} CV={cv:.3f}", flush=True)
-        if name.startswith("H+TRT+SST+DEF+POS"):
-            best = (name, groups, m, pred)
-
-    # ---- 3. Détail par relation du meilleur modèle + erreurs ----
-    name, groups, model, pred = best
-    lines += ["", f"## Détail par relation — régression logistique {name}", "", "```",
-              classification_report(yte, pred, digits=3, zero_division=0), "```"]
-    labels = sorted(set(yte))
-    cm = confusion_matrix(yte, pred, labels=labels)
-    lines += ["", "### Matrice de confusion (lignes = attendu, colonnes = prédit)", "",
-              "| | " + " | ".join(SHORT[l] for l in labels) + " |",
-              "|---" * (len(labels) + 1) + "|"]
-    for l, row in zip(labels, cm):
-        lines.append(f"| **{SHORT[l]}** | " + " | ".join(str(v) if v else "·" for v in row) + " |")
-    confusions = Counter((t, p) for t, p in zip(yte, pred) if t != p)
-    lines += ["", "### Confusions les plus fréquentes", ""]
-    for (t, p), n in confusions.most_common(8):
-        ex = [ph for ph, a, b in zip(ph_te, yte, pred) if a == t and b == p][:4]
-        lines.append(f"- {t} → {p} ({n}) : {', '.join(ex)}")
-
-    REPORT.parent.mkdir(exist_ok=True)
-    REPORT.write_text("\n".join(lines) + "\n", encoding="utf-8")
-    print(f"-> {REPORT}")
+def mcnemar(y_true, pred_a, pred_b) -> dict:
+    """Test de McNemar (avec correction de continuité) : b = A juste et B faux, c = l'inverse.
+    p-valeur par la loi du χ² à 1 degré de liberté."""
+    b = sum(1 for t, x, y in zip(y_true, pred_a, pred_b) if x == t and y != t)
+    c = sum(1 for t, x, y in zip(y_true, pred_a, pred_b) if x != t and y == t)
+    if b + c == 0:
+        return {"b": 0, "c": 0, "chi2": 0.0, "p": 1.0}
+    chi2 = (abs(b - c) - 1) ** 2 / (b + c)
+    return {"b": b, "c": c, "chi2": chi2, "p": math.erfc(math.sqrt(chi2 / 2))}
 
 
-if __name__ == "__main__":
-    main()
+def stratified_folds(y, k: int = 5, seed: int = 0) -> list[list[int]]:
+    """k paquets d'indices, chaque type réparti équitablement entre les paquets."""
+    by = defaultdict(list)
+    for i, c in enumerate(y):
+        by[c].append(i)
+    rng = random.Random(seed)
+    folds = [[] for _ in range(k)]
+    for c in sorted(by):
+        idx = list(by[c])
+        rng.shuffle(idx)
+        for j, i in enumerate(idx):
+            folds[j % k].append(i)
+    return [sorted(f) for f in folds]
+
+
+def cross_val_score(make_model, X, y, k: int = 5, seed: int = 0) -> float:
+    """F1 macro moyen en validation croisée stratifiée à k plis."""
+    labels = sorted(set(y))
+    scores = []
+    for fold in stratified_folds(y, k, seed):
+        held = set(fold)
+        tr = [i for i in range(len(y)) if i not in held]
+        model = make_model().fit([X[i] for i in tr], [y[i] for i in tr])
+        pred = model.predict([X[i] for i in fold])
+        scores.append(macro_prf([y[i] for i in fold], list(pred), labels)["F1"])
+    return float(np.mean(scores))
+
+
+def mean_std(values) -> tuple[float, float]:
+    v = np.asarray(values, dtype=float)
+    return float(v.mean()), float(v.std(ddof=1)) if len(v) > 1 else 0.0
