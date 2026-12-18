@@ -89,10 +89,10 @@ Cette réponse est fausse : la bonne relation (partie d'un tout) arrive deuxièm
 près. Elle illustre deux faiblesses analysées plus bas : les règles trop générales, et la
 polysémie dans la base.
 
-## Le test caché (soutenance)
+## Le test caché 
 
 La configuration est **figée** dans [configs/final.json](configs/final.json) et les modèles
-correspondants sont dans `models/`. Le jour de la soutenance :
+correspondants sont dans `models/`. 
 
 ```bash
 python -X utf8 -m adeb.hidden_test test.tsv --ambigus ambigus.tsv               # modèle final
@@ -314,20 +314,6 @@ donner plus de poids au fait que A est abstrait.
 | Quantité (`r_quantificateur`) | brin d'herbe |
 | Lien social (`r_social_tie`) | mère de Lucie |
 | Auteur / créateur (`r_product_of`) | portrait de Van Gogh |
-
-## Limites
-
-- **Les exemples sont générés par IA.** Ils sont plus réguliers que des phrases réelles, et
-  produits par un modèle qui a pu voir des expressions semblables. Le score serait sans doute
-  plus bas sur des textes réels.
-- **Une seule bonne réponse par exemple**, alors que certaines expressions en admettent deux
-  (« portrait de Picasso » : représentation ou auteur). Le F1 top-2 du test caché en tient
-  compte.
-- **Les sens d'un mot sont mélangés** dans sa signature (union de tous les sens de JeuxDeMots).
-- **Les expressions figées** (« homme de paille ») sont hors du périmètre, comme dans l'article.
-
-Les réponses aux questions guides du TP sont dans [CARNET.md](CARNET.md), la répartition du
-travail dans [CONTRIBUTIONS.md](CONTRIBUTIONS.md).
 
 ## Référence
 
