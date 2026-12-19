@@ -1,6 +1,6 @@
 """Point d'entrée unique : reproduit les expériences et écrit le rapport.
 
-    python -X utf8 -m adeb.run                       # socle puis variantes (~ 20 min)
+    python -X utf8 -m adeb.run                       # socle puis variantes (~ 30 min)
     python -X utf8 -m adeb.run --config configs/socle.json --seeds 0 1
 
 Prérequis : data/features/*.jsonl (python -X utf8 -m adeb.build_features).

@@ -8,7 +8,7 @@ plus trois méthodes utiles aux signatures : outgoing_rel_types, pos, lemma.
 - `JDMKnowledgeBase` interroge l'API JeuxDeMots, avec un cache SQLite sur disque
   (cache/jdm.sqlite). [Choix] structure de données : on ne charge pas l'export complet
   (540 M de relations) ; on ne garde que les réponses utiles au corpus, indexées par URL.
-- `JsonKnowledgeBase` lit le format minimal du squelette (starter/mini_kb.json) :
+- `JsonKnowledgeBase` lit le format minimal du squelette (mini_kb.json de l'enseignant) :
   {"relations": [[source, type, cible, poids], ...], "sem_types": {terme: [type, ...]}}.
   Elle sert aux tests, et permettrait de brancher un export converti à ce format.
 
