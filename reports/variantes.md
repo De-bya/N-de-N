@@ -1,32 +1,31 @@
 # Variantes comparées au socle
 
-5 découpages (graines [0, 1, 2, 3, 4]), 50 entraînement / 30 test par type ; mêmes découpages que le rapport du socle. Tous les hyperparamètres sont choisis par validation croisée sur l'entraînement de chaque découpage. McNemar : prédictions des 5 découpages réunies, contre le socle. Durée : 13.2 min.
+5 découpages (graines [0, 1, 2, 3, 4]), 50 entraînement / 30 test par type ; mêmes découpages que le rapport du socle. Tous les hyperparamètres sont choisis par validation croisée sur l'entraînement de chaque découpage. McNemar : prédictions des 5 découpages réunies, contre le socle. Durée : 26.7 min.
 
 | Variante | Niveau | F1 | IC 95 % | vs socle : gagnés / perdus (p) | Apprentissage (s) | Test (ms / ex.) | Taille (valeurs) | Exemples d'entraînement |
 |---|---|---|---|---|---|---|---|---|
-| socle | référence | **0.619 ± 0.010** | [0.568 ; 0.659] | — | 1.66 ± 0.44 | 0.46 ± 0.01 | 308,398 | 750 |
-| seuil+trim | standard | **0.727 ± 0.019** | [0.683 ; 0.764] | +404 / −169 (p = 1.4e-22) | 0.42 ± 0.13 | 0.25 ± 0.01 | 27,757 | 750 |
-| A7 | ambitieux | **0.842 ± 0.014** | [0.805 ; 0.873] | +567 / −69 (p = 1.9e-86) | 2.69 ± 0.39 | 0.34 ± 0.01 | 240,762 | 750 |
-| A7+POS | standard (B5) | **0.847 ± 0.017** | [0.811 ; 0.878] | +579 / −69 (p = 6e-89) | 2.87 ± 0.36 | 0.36 ± 0.01 | 241,719 | 750 |
-| A7+AB | piège (circulaire) | **0.872 ± 0.012** | [0.840 ; 0.901] | +653 / −87 (p = 8.1e-96) | 2.59 ± 0.32 | 0.39 ± 0.01 | 243,930 | 750 |
-| D1 GRASP-it réglé | standard (D1) | **0.744 ± 0.030** | [0.701 ; 0.780] | +449 / −180 (p = 1.2e-26) | 1.41 ± 0.60 | 0.25 ± 0.01 | 47,697 | 1714 |
-| D1 A7 | standard (D1) | **0.875 ± 0.019** | [0.841 ; 0.903] | +635 / −64 (p = 4.3e-103) | 5.47 ± 1.07 | 0.34 ± 0.00 | 389,841 | 1714 |
+| socle | référence | **0.619 ± 0.010** | [0.568 ; 0.659] | — | 2.48 ± 0.83 | 0.72 ± 0.21 | 308,398 | 750 |
+| seuil+trim | standard | **0.727 ± 0.019** | [0.683 ; 0.764] | +404 / −169 (p = 1.4e-22) | 0.66 ± 0.30 | 0.37 ± 0.12 | 27,757 | 750 |
+| A7 | ambitieux | **0.842 ± 0.014** | [0.805 ; 0.873] | +567 / −69 (p = 1.9e-86) | 4.23 ± 1.27 | 0.48 ± 0.13 | 240,762 | 750 |
+| A7+AB | piège (circulaire) | **0.872 ± 0.012** | [0.840 ; 0.901] | +653 / −87 (p = 8.1e-96) | 3.83 ± 1.00 | 0.53 ± 0.13 | 243,930 | 750 |
+| A1 arbre | standard (A1) | **0.726 ± 0.022** | [0.682 ; 0.762] | +400 / −167 (p = 2e-22) | 1.62 ± 0.44 | 0.94 ± 0.24 | 768,435 | 750 |
+| B9 D=512 | standard (B9) | **0.788 ± 0.022** | [0.746 ; 0.822] | +474 / −95 (p = 1.5e-56) | 2.20 ± 0.52 | 2.49 ± 0.59 | 15,375 | 750 |
 
 ## Hyperparamètres choisis (CV sur l'entraînement)
 
-| Découpage | Critère | Normalisation | Seuil | Trim | C (A7) |
-|---|---|---|---|---|---|
-| 0 | concat | True | 0.2 | True | 10 |
-| 1 | concat | True | 0.2 | True | 10 |
-| 2 | mean | True | 0.2 | True | 300 |
-| 3 | mean | True | 0.2 | True | 300 |
-| 4 | mean | True | 0.2 | True | 30 |
+| Découpage | Critère | Normalisation | Seuil | Trim | C (A7) | A1 : linkage, mode | A1 : profondeur moyenne des arbres | C (B9) |
+|---|---|---|---|---|---|---|---|---|
+| 0 | concat | True | 0.2 | True | 10 | mean, root | 39.3 | 100 |
+| 1 | concat | True | 0.2 | True | 10 | mean, root | 41.1 | 10 |
+| 2 | mean | True | 0.2 | True | 300 | mean, root | 41.3 | 10 |
+| 3 | mean | True | 0.2 | True | 300 | mean, root | 39.9 | 3 |
+| 4 | mean | True | 0.2 | True | 30 | mean, descent | 41.1 | 30 |
 
 ## Front de Pareto (F1 contre temps de test)
 
 Une variante est sur le front si aucune autre n'est à la fois plus juste et plus rapide.
 
-Sur le front (hors A7+AB, exclue) : seuil+trim (F1 0.727, 0.25 ms), D1 GRASP-it réglé (F1 0.744, 0.25 ms), D1 A7 (F1 0.875, 0.34 ms).
+Sur le front (hors A7+AB, exclue) : seuil+trim (F1 0.727, 0.37 ms), A7 (F1 0.842, 0.48 ms).
 
 ## F1 par type : socle contre A7
 

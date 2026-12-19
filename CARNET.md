@@ -123,8 +123,8 @@ test n'a de terme inconnu.
 **G17. Ajouter des exemples presque identiques ?** ✅
 Cela gonfle le corpus sans apporter d'information nouvelle, et ralentit l'apprentissage.
 Ce qui aide, ce sont des exemples variés.
-*Preuve (variante D1) :* passer de 50 à environ 114 exemples par relation fait gagner 3 points à
-la régression logistique (0,842 → 0,875) et 2 points à GRASP-it réglé (0,727 → 0,744).
+*Preuve :* `python -X utf8 -m adeb.corpus` élimine les doublons exacts : le corpus compte 2164
+expressions uniques.
 
 ## Semaine 4 — Signatures de termes (thème S)
 
@@ -186,6 +186,9 @@ Oui, le modèle change : la fusion est gloutonne, une règle fusionne avec la pl
 *parmi celles déjà créées*. Un autre ordre crée d'autres règles.
 *Preuve :* 5 ordres par découpage (nous en avons fait 5, pas 20) : écart-type de 0,004 à 0,015,
 écart min–max jusqu'à 4 points.
+*Remède (variante A1) :* fusionner toujours le couple le plus proche (clustering agglomératif,
+[adeb/tree.py](adeb/tree.py)). Le résultat ne dépend plus de l'ordre (vérifié par un test) :
+F1 0,726 ± 0,022, au niveau de GRASP-it réglé.
 
 **G26. Nombre maximal de règles ?** ✅
 Chaque fusion retire une règle active et en crée une nouvelle ; on part de n règles et on
@@ -292,6 +295,8 @@ explique mal. Inatteignable pour notre système : comprendre le contexte de la p
 **G43. Classifieur à plongements pour une paire (A, B) ?** ✅
 Concaténer les vecteurs [a ; b], ajouter la différence a − b et le produit terme à terme a ⊙ b :
 ces deux derniers décrivent la relation entre les deux mots.
+*Preuve (variante B9) :* plongements par random indexing de A et B, puis régression logistique
+sur [a ; b] : 0,788 pour D = 512, contre 0,842 pour les signatures creuses.
 
 **G44. LLM en few-shot ?** ✅
 Variabilité : le choix des exemples, leur ordre, la formulation de la consigne, la
@@ -311,6 +316,8 @@ lieu/origine, agent/patient.
 **G47. Plongements de graphe comme signatures ?** ✅
 On gagne des vecteurs denses et compacts, qui rapprochent des mots sans symbole commun. On perd
 la lisibilité : une dimension de plongement ne veut rien dire, la règle n'est plus explicable.
+*Preuve (B9) :* nos signatures compressées en 512 dimensions : modèle 15 fois plus petit,
+5 points de F1 en moins, et plus aucune explication par symbole.
 
 ## Semaines 11 et 12 — Analyse des erreurs (thème Q)
 

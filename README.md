@@ -39,7 +39,7 @@ Python 3.10 ou plus récent.
 
 ```bash
 pip install -r requirements.txt
-python -X utf8 -m pytest -q          # 61 tests unitaires
+python -X utf8 -m pytest -q          # 66 tests unitaires
 ```
 
 Les traits de tout le corpus sont fournis (`data/features/`). Le cache des réponses de
@@ -59,7 +59,7 @@ make run                              # ou : python -X utf8 -m adeb.run
 | Sortie | Contenu | Durée |
 |---|---|---|
 | [reports/socle.md](reports/socle.md) | expériences 1 à 3 de l'article, sensibilité à l'ordre et au seuil | ≈ 8 min |
-| [reports/variantes.md](reports/variantes.md) | variantes comparées au socle, front de Pareto | ≈ 13 min |
+| [reports/variantes.md](reports/variantes.md) | variantes comparées au socle, front de Pareto | ≈ 25 min |
 
 Les graines sont fixées et les configurations versionnées dans [configs/](configs/). Les mêmes
 chiffres reviennent à chaque exécution ; seuls les temps varient.
@@ -88,17 +88,6 @@ roue de la charrette  =>  r_own-1 (Possession, score 59%)
 Cette réponse est fausse : la bonne relation (partie d'un tout) arrive deuxième, à un point
 près. Elle illustre deux faiblesses analysées plus bas : les règles trop générales, et la
 polysémie dans la base.
-
-**Sans JeuxDeMots ni réseau**, sur les fichiers de départ du TP (mini-KB jouet et corpus
-d'exemple, dans [data/starter/](data/starter/)) :
-
-```bash
-python -X utf8 -m adeb.demo_starter   # ou : make demo
-```
-
-Comme dans le squelette de l'enseignant, seuls les 8 exemples dont A et B existent dans la
-mini-KB sont utilisables. L'exactitude en leave-one-out est de 0,88 (H), 0,88 (H+TRT+SST) et
-1,00 (+DEF). La démo affiche aussi l'explication de « désert d'Algérie ».
 
 ## Le test caché 
 
@@ -140,10 +129,10 @@ Pour refaire le choix de la configuration (en validation croisée) et réentraî
 | [adeb/models.py](adeb/models.py) | régression logistique (variante A7) |
 | [adeb/data.py](adeb/data.py), [adeb/evaluate.py](adeb/evaluate.py) | découpages stratifiés ; F1 macro, bootstrap, McNemar, validation croisée |
 | [adeb/experiments.py](adeb/experiments.py), [adeb/variants.py](adeb/variants.py), [adeb/run.py](adeb/run.py) | expériences, variantes, commande unique |
+| [adeb/tree.py](adeb/tree.py), [adeb/embeddings.py](adeb/embeddings.py) | variantes A1 (arbre binaire agglomératif) et B9 (embeddings par random indexing) |
 | [adeb/train.py](adeb/train.py), [adeb/predict.py](adeb/predict.py), [adeb/hidden_test.py](adeb/hidden_test.py) | configuration figée, prédiction, test caché |
 | [tests/](tests/) | tests unitaires (segmentation, KB, signatures, cosinus, fusion, métriques) |
 | [data/corpus/](data/corpus/) | les 2164 exemples, un fichier par relation |
-| [data/starter/](data/starter/), [adeb/demo_starter.py](adeb/demo_starter.py) | fichiers de départ du TP (mini-KB, corpus d'exemple) et démo sans réseau |
 
 ## Les données
 
@@ -208,9 +197,9 @@ l'entraînement. Les détails sont dans [reports/variantes.md](reports/variantes
 | Socle | GRASP-it tel que dans l'article (seuil 0,5, sans Trim) | 0,619 ± 0,010 | — |
 | Seuil + Trim réglés | le seuil 0,5 n'est pas adapté à nos signatures | 0,727 ± 0,019 | +404 / −169 (p < 10⁻²¹) |
 | **A7 : régression logistique** (niveau ambitieux) | un poids par symbole et par relation vaut mieux que des règles par cosinus | **0,842 ± 0,014** | +567 / −69 (p < 10⁻⁸⁵) |
-| A7 + POS (nouveaux traits) | genre et nombre aident certaines relations | 0,847 ± 0,017 | +579 / −69 |
 | A7 + AB | les relations JeuxDeMots entre A et B aident… | 0,872 ± 0,012 | **exclue : circulaire** |
-| D1 : plus de données | ≈ 114 exemples par relation au lieu de 50 | 0,744 (GRASP-it) / 0,875 (A7) | +449 / −180 et +635 / −64 |
+| **A1 : arbre binaire** (fusion agglomérative) | fusionner le meilleur couple d'abord rend le résultat indépendant de l'ordre, sans seuil | 0,726 ± 0,022 | +400 / −167 (p < 10⁻²¹) |
+| **B9 : embeddings** (D = 512) | des vecteurs denses de A et B (random indexing) suffisent à la régression logistique | 0,788 ± 0,022 | +474 / −95 (p < 10⁻⁵⁵) |
 
 La dernière colonne compare chaque variante au socle par un test de McNemar, sur les 2250
 prédictions des 5 découpages. « +404 / −169 » signifie que la variante corrige 404 erreurs du
@@ -233,10 +222,25 @@ socle et en commet 169 nouvelles.
     « coque → `r_holo` → bateau », le trait donne la réponse.
   - Le gain mesuré (+3 points) ne dit donc rien de la capacité à généraliser. Ces traits sont
     exclus de la configuration finale.
-- **Plus de données aide les deux modèles.** Mais GRASP-it réglé plafonne (0,744) : un
-  prototype par relation ne profite pas beaucoup d'exemples supplémentaires.
-- **Front de Pareto** (F1 contre temps) : GRASP-it réglé est le plus rapide (0,25 ms par
-  exemple), la régression logistique est la plus juste (0,34 ms). Les deux restent très loin de
+- **L'arbre binaire (A1) retrouve GRASP-it réglé, sans seuil.**
+  - Chaque fusion crée un nœud à deux enfants : 2n − 1 nœuds par relation. On fusionne
+    toujours le couple le plus proche, donc l'ordre des exemples ne compte plus.
+  - La validation croisée choisit presque toujours de classer par la **racine** seule (4
+    découpages sur 5), c'est-à-dire un prototype par relation. D'où le même F1 que « seuil +
+    Trim » (0,726 contre 0,727) : les deux reviennent à un classifieur par centroïde.
+  - Les arbres sont des **peignes** (profondeur moyenne ≈ 40 pour 50 feuilles) : chaque
+    fusion ajoute un exemple au même gros groupe, il n'y a pas de sous-familles nettes.
+    Descendre dans l'arbre n'apporte donc presque rien.
+- **Les embeddings (B9) gardent l'essentiel avec beaucoup moins de valeurs.**
+  - Méthode du cours « Plongements du réseau JeuxDeMots » : chaque symbole reçoit un vecteur
+    aléatoire déterministe (MD5), et le vecteur d'un mot est la somme pondérée de ceux de ses
+    symboles ([adeb/embeddings.py](adeb/embeddings.py)).
+  - D = 512 : F1 0,788, avec un modèle de 15 375 valeurs contre 240 762 pour A7 creux (0,842).
+    Le bruit de projection est d'environ 1/√D = 0,044 sur un cosinus.
+  - Prix à payer : on perd la lisibilité. Une dimension ne correspond plus à un symbole, la
+    prédiction n'est plus explicable.
+- **Front de Pareto** (F1 contre temps) : GRASP-it réglé est le plus rapide (0,37 ms par
+  exemple), la régression logistique est la plus juste (0,48 ms). Les deux restent très loin de
   la limite d'une seconde.
 
 **Résultats négatifs de l'exploration.** Ces essais ont été faits avant le protocole actuel, en
